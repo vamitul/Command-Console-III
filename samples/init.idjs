@@ -1,0 +1,36 @@
+// Command Console III: a sample UXP init script.
+// It runs before every command, so every command can use the names below.
+// On its first start the panel saves it as init.idjs in the data folder. Edit it there in any
+// editor, or in Preferences > UXP Init.
+//
+//   doc    the active document, or null when none is open
+//          (when an AI agent runs code in a sandbox, the sandbox copy)
+//   sels   the selected items, as an array that is empty when nothing is selected
+//   sel    the first selected item, or null when nothing is selected
+//   page   the page shown in the front window, or null when that is not a layout window
+//
+// InDesign's enumerations and classes also work by their bare names, as in ExtendScript:
+//   LinkStatus.NORMAL, Justification.CENTER_ALIGN, Rectangle
+// Compare enumerations with equals(), never ===: link.status.equals(LinkStatus.NORMAL).
+// Text, Event, Image and Document keep UXP's own meaning. For InDesign's, write
+// require("indesign").Document.
+//
+// A name costs nothing until a command uses it, and a command may still declare its own
+// (const doc = ...).
+
+(() => {
+  const indesign = require("indesign");
+  const define = (name, get) => {
+    if (!(name in globalThis)) Object.defineProperty(globalThis, name, { get, configurable: true });
+  };
+  for (const name of Object.getOwnPropertyNames(indesign)) define(name, () => indesign[name]);
+  const anyDocument = () => app.documents.length > 0;
+  define("doc", () => sandboxDocument ?? (anyDocument() ? app.documents.item(0) : null));
+  define("sels", () => (anyDocument() ? app.selection : []));
+  define("sel", () => (anyDocument() && app.selection.length > 0 ? app.selection[0] : null));
+  define("page", () =>
+    app.windows.length > 0 && app.activeWindow.constructorName === "LayoutWindow"
+      ? app.activeWindow.activePage
+      : null,
+  );
+})();

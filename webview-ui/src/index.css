@@ -1,0 +1,841 @@
+@import "tailwindcss";
+
+/*
+ * One family per ConsoleFont id, because `consoleFontStyle` puts the id into --font-mono. Fira Code
+ * has no italic, so the browser slants it. Sources and licences: webview-ui/fonts/<id>/README.md
+ * (CC3-T71).
+ */
+@font-face {
+  font-family: source-code-pro;
+  src: url("../fonts/source-code-pro/SourceCodePro-Regular.otf");
+  font-display: swap;
+  font-style: normal;
+  font-weight: 400;
+}
+@font-face {
+  font-family: source-code-pro;
+  src: url("../fonts/source-code-pro/SourceCodePro-Bold.otf");
+  font-display: swap;
+  font-style: normal;
+  font-weight: 700;
+}
+@font-face {
+  font-family: source-code-pro;
+  src: url("../fonts/source-code-pro/SourceCodePro-It.otf");
+  font-display: swap;
+  font-style: italic;
+  font-weight: 400;
+}
+@font-face {
+  font-family: source-code-pro;
+  src: url("../fonts/source-code-pro/SourceCodePro-BoldIt.otf");
+  font-display: swap;
+  font-style: italic;
+  font-weight: 700;
+}
+@font-face {
+  font-family: jetbrains-mono;
+  src: url("../fonts/jetbrains-mono/JetBrainsMono-Regular.ttf");
+  font-display: swap;
+  font-style: normal;
+  font-weight: 400;
+}
+@font-face {
+  font-family: jetbrains-mono;
+  src: url("../fonts/jetbrains-mono/JetBrainsMono-Bold.ttf");
+  font-display: swap;
+  font-style: normal;
+  font-weight: 700;
+}
+@font-face {
+  font-family: jetbrains-mono;
+  src: url("../fonts/jetbrains-mono/JetBrainsMono-Italic.ttf");
+  font-display: swap;
+  font-style: italic;
+  font-weight: 400;
+}
+@font-face {
+  font-family: jetbrains-mono;
+  src: url("../fonts/jetbrains-mono/JetBrainsMono-BoldItalic.ttf");
+  font-display: swap;
+  font-style: italic;
+  font-weight: 700;
+}
+@font-face {
+  font-family: fira-code;
+  src: url("../fonts/fira-code/FiraCode-Regular.ttf");
+  font-display: swap;
+  font-style: normal;
+  font-weight: 400;
+}
+@font-face {
+  font-family: fira-code;
+  src: url("../fonts/fira-code/FiraCode-Bold.ttf");
+  font-display: swap;
+  font-style: normal;
+  font-weight: 700;
+}
+
+/*
+ * The palette comes from InDesign's own four UI themes
+ * (.claude/skills/uxp-plugin/references/theme-sync.md).
+ */
+@theme {
+  --color-panel-background-50: #e8e8e8;
+  --color-panel-background-100: #d1d1d1;
+  --color-panel-background-200: #a6a6a6;
+  --color-panel-background-300: #7c7c7c;
+  --color-panel-background-400: #575757;
+  --color-panel-background-500: #323232;
+  --color-panel-background-600: #2a2a2a;
+  --color-panel-background-700: #1f1f1f;
+  --color-panel-background-800: #181818;
+  --color-panel-background-900: #0e0e0e;
+  --color-panel-background-950: #070707;
+  --color-text-50: #fcfcfc;
+  --color-text-100: #f9f9f9;
+  --color-text-200: #f3f3f3;
+  --color-text-300: #eeeeee;
+  --color-text-400: #e8e8e8;
+  --color-text-500: #e1e1e1;
+  --color-text-600: #b0b0b0;
+  --color-text-700: #818181;
+  --color-text-800: #555555;
+  --color-text-900: #2c2c2c;
+  --color-text-950: #191919;
+  --color-border-50: #fcfcfc;
+  --color-border-100: #f9f9f9;
+  --color-border-200: #f3f3f3;
+  --color-border-300: #eeeeee;
+  --color-border-400: #e8e8e8;
+  --color-border-500: #e1e1e1;
+  --color-border-600: #b0b0b0;
+  --color-border-700: #818181;
+  --color-border-800: #555555;
+  --color-border-900: #2c2c2c;
+  --color-border-950: #191919;
+  --color-accent-50: #eef4ff;
+  --color-accent-100: #dde9ff;
+  --color-accent-200: #b8d3ff;
+  --color-accent-300: #95c1ff;
+  --color-accent-400: #63acff;
+  --shadow-card: 0 6px 24px rgb(0 0 0 / 0.45);
+  --color-accent-500: #0098fa;
+  --color-accent-600: #0078c7;
+  --color-accent-700: #005a97;
+  --color-accent-800: #003b66;
+  --color-accent-900: #00213c;
+  --color-accent-950: #001428;
+  --color-accent-hover-50: #f2f7ff;
+  --color-accent-hover-100: #e4efff;
+  --color-accent-hover-200: #c2dcff;
+  --color-accent-hover-300: #a3cdfe;
+  --color-accent-hover-400: #77bbfe;
+  --color-accent-hover-500: #3dacfe;
+  --color-accent-hover-600: #0b87cf;
+  --color-accent-hover-700: #06659d;
+  --color-accent-hover-800: #02436a;
+  --color-accent-hover-900: #01263f;
+  --color-accent-hover-950: #001729;
+  --color-widget-background-50: #e8e8e8;
+  --color-widget-background-100: #cfcfcf;
+  --color-widget-background-200: #a3a3a3;
+  --color-widget-background-300: #777777;
+  --color-widget-background-400: #505050;
+  --color-widget-background-500: #2a2a2a;
+  --color-widget-background-600: #242424;
+  /* One step away from the status bar (widget-background-600). */
+  --color-engine-button-500: #303030;
+  --color-engine-button-hover-500: #3a3a3a;
+  --color-widget-background-700: #1b1b1b;
+  --color-widget-background-800: #151515;
+  --color-widget-background-900: #0b0b0b;
+  --color-widget-background-950: #070707;
+  /* Log levels. Each theme overrides 500 and 600. */
+  --color-error-50: #fdecec;
+  --color-error-100: #fbd7d7;
+  --color-error-200: #f5aeae;
+  --color-error-300: #ef8486;
+  --color-error-400: #f26d6a;
+  --color-error-500: #ff6b66;
+  --color-error-600: #d5423f;
+  --color-error-700: #a52b2c;
+  --color-error-800: #711d1e;
+  --color-error-900: #3e1010;
+  --color-error-950: #250908;
+  --color-warn-50: #fdf5e6;
+  --color-warn-100: #fae9c8;
+  --color-warn-200: #f4d391;
+  --color-warn-300: #edbc5b;
+  --color-warn-400: #e8ab41;
+  --color-warn-500: #e8a33d;
+  --color-warn-600: #b97f24;
+  --color-warn-700: #8a5e18;
+  --color-warn-800: #5c3e0f;
+  --color-warn-900: #302007;
+  --color-warn-950: #1c1204;
+  /* One colour per value type. Each theme overrides them. */
+  --color-value-string: #f29766;
+  --color-value-number: #9980ff;
+  --color-value-boolean: #9980ff;
+  --color-value-bigint: #8fd19e;
+  --color-value-symbol: #e48fdc;
+  --color-value-regexp: #ff6b66;
+  --color-value-null: #a4a4a4;
+  --color-value-undefined: #a4a4a4;
+  --color-value-date: #b0b0b0;
+  --color-value-function: #b0b0b0;
+  --color-value-enum: #fdd663;
+  --color-value-native: #63acff;
+  --color-value-collection: #63acff;
+  --color-value-array: #b0b0b0;
+  --color-value-object: #b0b0b0;
+  --color-value-map: #b0b0b0;
+  --color-value-set: #b0b0b0;
+  --color-value-promise: #6fc3df;
+  --color-value-file: #a8c97f;
+  --color-value-folder: #d4bc6a;
+  --color-value-xml: #e8a0bf;
+  --color-value-unitvalue: #c3a6ff;
+  --color-value-reflinfo: #8fbf7f;
+  --color-value-ukn: #b0b0b0;
+  --color-value-ntd: #a4a4a4;
+  --color-value-instance: #c7a4e8;
+  --color-value-reflection: #7fd1c7;
+  --color-value-polyfill: #e0a458;
+  /*
+   * One Monokai (azemoh/vscode-one-monokai) with VS Code's default bracket-pair colours. The light
+   * themes follow One Light.
+   */
+  --color-syntax-text: #abb2bf;
+  --color-syntax-comment: #7f8796;
+  --color-syntax-string: #e5c07b;
+  --color-syntax-number: #c678dd;
+  --color-syntax-constant: #56b6c2;
+  --color-syntax-keyword: #e06c75;
+  --color-syntax-object: #61afef;
+  --color-syntax-function: #98c379;
+  --color-syntax-parameter: #d19a66;
+  --color-syntax-bracket-1: #ffd700;
+  --color-syntax-bracket-2: #da70d6;
+  --color-syntax-bracket-3: #179fff;
+  /* Engine colours, for the engine button and the entry tags. */
+  --color-engine-es-500: #d7a65f;
+  --color-engine-uxp-500: #5bc8dc;
+  /* Text on a solid accent fill, such as the Run button. */
+  --color-on-accent-500: #ffffff;
+  /*
+   * The selected row is a blue of about the panel's own luminance. The log rows are the chrome
+   * shade with the level's tint.
+   */
+  --color-selected-500: #1c3141;
+  --color-log-row-500: #242424;
+  --color-warn-row-500: #383127;
+  --color-error-row-500: #3a2b2b;
+  --color-widget-border-50: #ebebeb;
+  --color-widget-border-100: #d7d7d7;
+  --color-widget-border-200: #b3b3b3;
+  --color-widget-border-300: #8e8e8e;
+  --color-widget-border-400: #6d6d6d;
+  --color-widget-border-500: #4b4b4b;
+  --color-widget-border-600: #3e3e3e;
+  --color-widget-border-700: #2e2e2e;
+  --color-widget-border-800: #222222;
+  --color-widget-border-900: #131313;
+  --color-widget-border-950: #0b0b0b;
+
+  --font-sans: "Adobe Clean", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "source-code-pro", ui-monospace, SFMono-Regular, monospace;
+
+  --text-2xs: 0.625rem; /* 10px */
+  --text-2xs--line-height: 0.75rem;
+  --text-xs: 0.6875rem; /* 11px */
+  --text-xs--line-height: 0.875rem;
+  --text-sm: 0.75rem; /* 12px */
+  --text-sm--line-height: 1rem;
+  --text-base: 0.8125rem; /* 13px */
+  --text-base--line-height: 1.125rem;
+  --text-md: 0.875rem; /* 14px */
+  --text-md--line-height: 1.25rem;
+  --text-lg: 1rem; /* 16px */
+  --text-lg--line-height: 1.5rem;
+
+  --spacing-gui-xs: 0.125rem; /* 2px */
+  --spacing-gui-sm: 0.25rem; /* 4px */
+  --spacing-gui-md: 0.375rem; /* 6px */
+  --spacing-gui-lg: 0.5rem; /* 8px */
+  --spacing-gui-xl: 0.75rem; /* 12px */
+  --spacing-gui-2xl: 1rem; /* 16px */
+
+  --radius-xs: 0.125rem; /* 2px */
+  --radius-sm: 0.25rem; /* 4px */
+  --radius-md: 0.375rem; /* 6px */
+}
+
+/*
+ * The input and output scale with the font-size setting. Each step is an absolute length, because
+ * an em would resolve against the element's own font size and compound in nested text. The chrome
+ * keeps the rem values.
+ */
+.console-scale {
+  --scale: calc(var(--console-font-size, 14px) / 14);
+  --spacing-gui-xs: calc(2 * var(--scale));
+  --spacing-gui-sm: calc(4 * var(--scale));
+  --spacing-gui-md: calc(6 * var(--scale));
+  --spacing-gui-lg: calc(8 * var(--scale));
+  --spacing-gui-xl: calc(12 * var(--scale));
+  --text-2xs: calc(10 * var(--scale));
+  --text-2xs--line-height: calc(12 * var(--scale));
+  --text-xs: calc(11 * var(--scale));
+  --text-xs--line-height: calc(14 * var(--scale));
+  --text-sm: calc(12 * var(--scale));
+  --text-sm--line-height: calc(16 * var(--scale));
+  --text-base: calc(13 * var(--scale));
+  --text-base--line-height: calc(18 * var(--scale));
+  /* The indent of an entry's result, error and pending lines. */
+  --entry-indent: calc(20 * var(--scale));
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.98);
+  }
+}
+@keyframes toast-out {
+  to {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+@keyframes toast-drain {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+.toast-in {
+  animation: toast-in 0.22s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.toast-out {
+  animation: toast-out 0.2s ease-in forwards;
+}
+.toast-drain {
+  transform-origin: left;
+  animation-name: toast-drain;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+/* With reduced motion no drain bar is drawn either. */
+@media (prefers-reduced-motion: reduce) {
+  .toast-in,
+  .toast-out {
+    animation: none;
+  }
+}
+
+/* The same cycle as the website's logo. */
+@keyframes signature-breathe {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 1px color-mix(in srgb, var(--color-accent-500) 20%, transparent));
+  }
+  50% {
+    filter: drop-shadow(0 0 3px color-mix(in srgb, var(--color-accent-500) 45%, transparent));
+    color: color-mix(in srgb, var(--color-text-700) 75%, var(--color-accent-500));
+  }
+}
+.signature-logo {
+  opacity: 0.6;
+  animation: signature-breathe 5s ease-in-out infinite;
+  transition:
+    opacity 0.12s,
+    color 0.12s;
+}
+/*
+ * The animation is stopped, not paused: a paused one keeps its colour, which wins over the hover's.
+ */
+.signature-logo:hover,
+.signature-logo:focus-visible {
+  opacity: 1;
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .signature-logo {
+    animation: none;
+  }
+}
+
+@layer base {
+  [data-theme="darkest"] {
+    --color-panel-background-500: #323232;
+    --color-panel-background-600: #2a2a2a;
+    --color-text-500: #e1e1e1;
+    --color-text-600: #b0b0b0;
+    --color-border-500: #818181;
+    --color-border-800: #353535;
+    --color-widget-background-500: #2a2a2a;
+    /*
+     * The chrome shade (status bar, toolbar, input band), one step further from the panel than
+     * -500. Every theme must set it: the @theme value is near black.
+     */
+    --color-widget-background-600: #242424;
+    --color-engine-button-500: #303030;
+    --color-engine-button-hover-500: #3a3a3a;
+    --color-widget-border-500: #4b4b4b;
+    --color-error-500: #ff6b66;
+    --color-error-600: #f4696e;
+    --color-warn-500: #e8a33d;
+    --color-warn-600: #d18f2e;
+    --color-accent-300: #95c1ff;
+    --color-accent-400: #63acff;
+    --shadow-card: 0 6px 24px rgb(0 0 0 / 0.45);
+    --color-accent-900: #00213c;
+    --color-value-string: #f29766;
+    --color-value-number: #9980ff;
+    --color-value-boolean: #9980ff;
+    --color-value-bigint: #8fd19e;
+    --color-value-symbol: #e48fdc;
+    --color-value-regexp: #ff6b66;
+    --color-value-null: #a4a4a4;
+    --color-value-undefined: #a4a4a4;
+    --color-value-date: #b0b0b0;
+    --color-value-function: #b0b0b0;
+    --color-value-enum: #fdd663;
+    --color-value-native: #63acff;
+    --color-value-collection: #63acff;
+    --color-value-array: #b0b0b0;
+    --color-value-object: #b0b0b0;
+    --color-value-map: #b0b0b0;
+    --color-value-set: #b0b0b0;
+    --color-value-promise: #6fc3df;
+    --color-value-file: #a8c97f;
+    --color-value-folder: #d4bc6a;
+    --color-value-xml: #e8a0bf;
+    --color-value-unitvalue: #c3a6ff;
+    --color-value-reflinfo: #8fbf7f;
+    --color-value-ukn: #b0b0b0;
+    --color-value-ntd: #a4a4a4;
+    --color-value-instance: #c7a4e8;
+    --color-value-reflection: #7fd1c7;
+    --color-value-polyfill: #e0a458;
+    --color-syntax-text: #abb2bf;
+    --color-syntax-comment: #808897;
+    --color-syntax-string: #e5c07b;
+    --color-syntax-number: #c678dd;
+    --color-syntax-constant: #56b6c2;
+    --color-syntax-keyword: #e06c75;
+    --color-syntax-object: #61afef;
+    --color-syntax-function: #98c379;
+    --color-syntax-parameter: #d19a66;
+    --color-syntax-bracket-1: #ffd700;
+    --color-syntax-bracket-2: #da70d6;
+    --color-syntax-bracket-3: #179fff;
+    --color-engine-es-500: #d7a65f;
+    --color-engine-uxp-500: #5bc8dc;
+    --color-accent-500: #1a9fff;
+    --color-accent-600: #0b72bf;
+    --color-accent-hover-600: #0b78c6;
+    --color-on-accent-500: #ffffff;
+    --color-text-700: #a4a4a4;
+    --color-text-800: #8a8a8a;
+    --color-panel-background-300: #9a9a9a;
+    --color-panel-background-400: #7a7a7a;
+    --color-selected-500: #1c3141;
+    --color-log-row-500: #242424;
+    --color-warn-row-500: #383127;
+    --color-error-row-500: #3a2b2b;
+  }
+  [data-theme="dark"] {
+    --color-panel-background-500: #535353;
+    --color-panel-background-600: #424242;
+    --color-text-500: #e1e1e1;
+    --color-text-600: #dadada;
+    --color-border-500: #454545;
+    --color-border-800: #1f1f1f;
+    --color-widget-background-500: #595959;
+    --color-widget-background-600: #4c4c4c;
+    --color-engine-button-500: #585858;
+    --color-engine-button-hover-500: #666666;
+    --color-widget-border-500: #545454;
+    --color-error-500: #ffc1c0;
+    --color-error-600: #fac2c3;
+    --color-warn-500: #f1cb90;
+    --color-warn-600: #d18f2e;
+    --color-accent-300: #9fc7ff;
+    --color-accent-400: #87bfff;
+    --shadow-card: 0 6px 24px rgb(0 0 0 / 0.45);
+    --color-accent-900: #00213c;
+    --color-value-string: #f6b793;
+    --color-value-number: #c9bcff;
+    --color-value-boolean: #c9bcff;
+    --color-value-bigint: #94d3a3;
+    --color-value-symbol: #ecb2e7;
+    --color-value-regexp: #ffb1af;
+    --color-value-null: #d0d0d0;
+    --color-value-undefined: #d0d0d0;
+    --color-value-date: #c5c5c5;
+    --color-value-function: #c5c5c5;
+    --color-value-enum: #fdd663;
+    --color-value-native: #badaff;
+    --color-value-collection: #badaff;
+    --color-value-array: #c5c5c5;
+    --color-value-object: #d8d8d8;
+    --color-value-map: #d8d8d8;
+    --color-value-set: #d8d8d8;
+    --color-value-promise: #afdeed;
+    --color-value-file: #c9deaf;
+    --color-value-folder: #e6d7a7;
+    --color-value-xml: #f3cddd;
+    --color-value-unitvalue: #e0d0ff;
+    --color-value-reflinfo: #c4debb;
+    --color-value-ukn: #c5c5c5;
+    --color-value-ntd: #d0d0d0;
+    --color-value-instance: #e3d1f3;
+    --color-value-reflection: #ade2db;
+    --color-value-polyfill: #e9bd85;
+    --color-syntax-text: #e3e7ee;
+    --color-syntax-comment: #c0c6cf;
+    --color-syntax-string: #ffdd9a;
+    --color-syntax-number: #ecb3fa;
+    --color-syntax-constant: #9eeef8;
+    --color-syntax-keyword: #ffb3b9;
+    --color-syntax-object: #b3dcff;
+    --color-syntax-function: #cdeeb0;
+    --color-syntax-parameter: #ffcf9e;
+    --color-syntax-bracket-1: #ffe14d;
+    --color-syntax-bracket-2: #f3b6ef;
+    --color-syntax-bracket-3: #a8d8ff;
+    --color-engine-es-500: #e1bd88;
+    --color-engine-uxp-500: #72d0e1;
+    --color-accent-500: #6cc0ff;
+    --color-accent-600: #0b6fb8;
+    --color-accent-hover-600: #0a79c4;
+    --color-on-accent-500: #ffffff;
+    --color-text-700: #d0d0d0;
+    --color-text-800: #bcbcbc;
+    --color-panel-background-300: #bdbdbd;
+    --color-panel-background-400: #9a9a9a;
+    --color-selected-500: #2f536f;
+    --color-log-row-500: #4c4c4c;
+    --color-warn-row-500: #5d5953;
+    --color-error-row-500: #5e5858;
+  }
+  [data-theme="light"] {
+    --color-value-string: #883910;
+    --color-value-number: #5738b4;
+    --color-value-boolean: #5738b4;
+    --color-value-bigint: #195d2e;
+    --color-value-symbol: #882681;
+    --color-value-regexp: #9d1d23;
+    --color-value-null: #484848;
+    --color-value-undefined: #484848;
+    --color-value-date: #515151;
+    --color-value-function: #515151;
+    --color-value-enum: #5a4700;
+    --color-value-native: #004b7d;
+    --color-value-collection: #004b7d;
+    --color-value-array: #515151;
+    --color-value-object: #494949;
+    --color-value-map: #494949;
+    --color-value-set: #494949;
+    --color-value-promise: #084f63;
+    --color-value-file: #335115;
+    --color-value-folder: #56480d;
+    --color-value-xml: #7d2952;
+    --color-value-unitvalue: #522fa4;
+    --color-value-reflinfo: #29521c;
+    --color-value-ukn: #515151;
+    --color-value-ntd: #484848;
+    --color-value-instance: #623286;
+    --color-value-reflection: #0c524b;
+    --color-value-polyfill: #764600;
+    --color-syntax-text: #2b2d33;
+    --color-syntax-comment: #555a63;
+    --color-syntax-string: #6e4a00;
+    --color-syntax-number: #7a1a78;
+    --color-syntax-constant: #00566f;
+    --color-syntax-keyword: #9e1d14;
+    --color-syntax-object: #1d46a8;
+    --color-syntax-function: #245c23;
+    --color-syntax-parameter: #8a3c00;
+    --color-syntax-bracket-1: #0326c0;
+    --color-syntax-bracket-2: #1f6620;
+    --color-syntax-bracket-3: #6e3110;
+    --color-engine-es-500: #6d4a16;
+    --color-engine-uxp-500: #115869;
+    /*
+     * The dark themes' accent-300 and -400 would be unreadable here, and their -900 a black smudge,
+     * so both light themes swap the ends of the ramp.
+     */
+    --color-accent-300: #00538c;
+    --color-accent-400: #00548b;
+    --shadow-card: 0 6px 24px rgb(0 0 0 / 0.45);
+    --color-accent-900: #dde9ff;
+    --color-panel-background-500: #b8b8b8;
+    --color-panel-background-600: #c6c6c6;
+    --color-text-500: #313131;
+    --color-text-600: #414141;
+    --color-border-500: #e6e6e6;
+    --color-border-800: #f6f6f6;
+    --color-widget-background-500: #cecece;
+    --color-widget-background-600: #dcdcdc;
+    --color-engine-button-500: #cdcdcd;
+    --color-engine-button-hover-500: #bfbfbf;
+    --color-widget-border-500: #d5d5d5;
+    --color-error-500: #8f1a20;
+    --color-error-600: #a1292a;
+    --color-warn-500: #634311;
+    --color-warn-600: #b97f24;
+    --color-accent-500: #005fa8;
+    --color-accent-600: #0b66b0;
+    --color-accent-hover-600: #07579a;
+    --color-on-accent-500: #ffffff;
+    --color-text-700: #484848;
+    --color-text-800: #5c5c5c;
+    --color-panel-background-300: #4a4a4a;
+    --color-panel-background-400: #606060;
+    --color-selected-500: #a0c1db;
+    --color-log-row-500: #dcdcdc;
+    --color-warn-row-500: #d0cdc8;
+    --color-error-row-500: #d4c9c9;
+  }
+  [data-theme="lightest"] {
+    --color-value-string: #b04a15;
+    --color-value-number: #5b3bbd;
+    --color-value-boolean: #5b3bbd;
+    --color-value-bigint: #217a3c;
+    --color-value-symbol: #9a2b92;
+    --color-value-regexp: #c9252d;
+    --color-value-null: #595959;
+    --color-value-undefined: #595959;
+    --color-value-date: #555555;
+    --color-value-function: #555555;
+    --color-value-enum: #795f00;
+    --color-value-native: #0066a9;
+    --color-value-collection: #0066a9;
+    --color-value-array: #555555;
+    --color-value-object: #555555;
+    --color-value-map: #555555;
+    --color-value-set: #555555;
+    --color-value-promise: #0b6e8a;
+    --color-value-file: #4b771e;
+    --color-value-folder: #7a6512;
+    --color-value-xml: #a3366b;
+    --color-value-unitvalue: #6b44c9;
+    --color-value-reflinfo: #3d792a;
+    --color-value-ukn: #555555;
+    --color-value-ntd: #595959;
+    --color-value-instance: #7b3fa8;
+    --color-value-reflection: #11766b;
+    --color-value-polyfill: #9a5b00;
+    --color-syntax-text: #383a42;
+    --color-syntax-comment: #6f7380;
+    --color-syntax-string: #986801;
+    --color-syntax-number: #a626a4;
+    --color-syntax-constant: #0184bc;
+    --color-syntax-keyword: #c8382b;
+    --color-syntax-object: #3168d9;
+    --color-syntax-function: #3d8a3c;
+    --color-syntax-parameter: #b35900;
+    --color-syntax-bracket-1: #0431fa;
+    --color-syntax-bracket-2: #309130;
+    --color-syntax-bracket-3: #7b3814;
+    --color-engine-es-500: #9b691f;
+    --color-engine-uxp-500: #17768c;
+    --color-accent-300: #005a97;
+    --color-accent-400: #006fb8;
+    --shadow-card: 0 6px 24px rgb(0 0 0 / 0.45);
+    --color-accent-900: #dde9ff;
+    --color-panel-background-500: #f0f0f0;
+    --color-panel-background-600: #f3f3f3;
+    --color-text-500: #313131;
+    --color-text-600: #535353;
+    --color-border-500: #e6e6e6;
+    --color-border-800: #f9f9f9;
+    --color-widget-background-500: #ffffff;
+    --color-widget-background-600: #f7f7f7;
+    --color-engine-button-500: #ececec;
+    --color-engine-button-hover-500: #dedede;
+    --color-widget-border-500: #d5d5d5;
+    --color-error-500: #c6242c;
+    --color-error-600: #a52b2c;
+    --color-warn-500: #8a5e18;
+    --color-warn-600: #b97f24;
+    --color-accent-500: #0068b8;
+    --color-accent-600: #0b6cb8;
+    --color-accent-hover-600: #07589c;
+    --color-on-accent-500: #ffffff;
+    --color-text-700: #595959;
+    --color-text-800: #767676;
+    --color-panel-background-300: #6b6b6b;
+    --color-panel-background-400: #8a8a8a;
+    --color-selected-500: #d3e2ee;
+    --color-log-row-500: #f7f7f7;
+    --color-warn-row-500: #ece8e1;
+    --color-error-row-500: #f2e2e3;
+  }
+  /*
+   * High contrast: every text colour at 4.5:1, field edges and separators at 3:1.
+   */
+  [data-theme="darkest"][data-contrast="high"] {
+    --color-text-600: #e1e1e1;
+    --color-text-700: #b0b0b0;
+    --color-text-800: #a4a4a4;
+    --color-widget-border-500: #737373;
+    --color-value-number: #9f88ff;
+    --color-value-boolean: #9f88ff;
+    --color-syntax-comment: #89919e;
+    --color-syntax-keyword: #e06d76;
+    --color-border-800: #737373;
+  }
+  [data-theme="dark"][data-contrast="high"] {
+    --color-text-600: #e1e1e1;
+    --color-text-700: #dadada;
+    --color-text-800: #d0d0d0;
+    --color-accent-300: #b3d3ff;
+    --color-accent-400: #9bcaff;
+    --color-accent-500: #75c4ff;
+    --color-engine-es-500: #e7ca9f;
+    --color-engine-uxp-500: #8fdae7;
+    --color-widget-border-500: #aaaaaa;
+    --color-value-string: #f8c6a9;
+    --color-value-number: #d4caff;
+    --color-value-boolean: #d4caff;
+    --color-value-bigint: #a9dcb5;
+    --color-value-symbol: #f0c2ec;
+    --color-value-regexp: #ffc1c0;
+    --color-value-date: #d0d0d0;
+    --color-value-function: #d0d0d0;
+    --color-value-enum: #fdd766;
+    --color-value-native: #d4e8ff;
+    --color-value-collection: #d4e8ff;
+    --color-value-array: #d0d0d0;
+    --color-value-object: #e6e6e6;
+    --color-value-map: #e6e6e6;
+    --color-value-set: #e6e6e6;
+    --color-value-promise: #cfebf4;
+    --color-value-file: #deebce;
+    --color-value-folder: #efe6c8;
+    --color-value-xml: #f8e1ea;
+    --color-value-unitvalue: #ece2ff;
+    --color-value-reflinfo: #dbebd6;
+    --color-value-ukn: #d0d0d0;
+    --color-value-instance: #ede2f7;
+    --color-value-reflection: #cbede8;
+    --color-value-polyfill: #eecb9f;
+    --color-syntax-comment: #cbd0d7;
+    --color-syntax-number: #efbffb;
+    --color-syntax-keyword: #ffc0c5;
+    --color-syntax-bracket-2: #f4bff1;
+    --color-border-800: #aaaaaa;
+  }
+  [data-theme="light"][data-contrast="high"] {
+    --color-text-600: #313131;
+    --color-text-700: #414141;
+    --color-text-800: #484848;
+    --color-accent-300: #004c81;
+    --color-accent-400: #004c7e;
+    --color-engine-es-500: #624314;
+    --color-engine-uxp-500: #0f505f;
+    --color-widget-border-500: #737373;
+    --color-value-string: #7b340f;
+    --color-value-number: #4f33a4;
+    --color-value-boolean: #4f33a4;
+    --color-value-bigint: #17542a;
+    --color-value-symbol: #7b2275;
+    --color-value-regexp: #8f1a20;
+    --color-value-date: #494949;
+    --color-value-function: #494949;
+    --color-value-enum: #503f00;
+    --color-value-native: #00436f;
+    --color-value-collection: #00436f;
+    --color-value-array: #494949;
+    --color-value-object: #404040;
+    --color-value-map: #404040;
+    --color-value-set: #404040;
+    --color-value-promise: #074657;
+    --color-value-file: #2d4813;
+    --color-value-folder: #4c400b;
+    --color-value-xml: #6f2449;
+    --color-value-unitvalue: #492a92;
+    --color-value-reflinfo: #254919;
+    --color-value-ukn: #494949;
+    --color-value-instance: #572c77;
+    --color-value-reflection: #0b4842;
+    --color-value-polyfill: #6b3f00;
+    --color-syntax-comment: #535861;
+    --color-syntax-bracket-2: #1f6520;
+    --color-border-800: #737373;
+  }
+  [data-theme="lightest"][data-contrast="high"] {
+    --color-text-600: #313131;
+    --color-text-700: #535353;
+    --color-text-800: #595959;
+    --color-accent-400: #0067ab;
+    --color-engine-es-500: #8f611d;
+    --color-engine-uxp-500: #17748a;
+    --color-widget-border-500: #8f8f8f;
+    --color-value-string: #a74614;
+    --color-value-bigint: #1f7238;
+    --color-value-regexp: #c0232b;
+    --color-value-enum: #6f5700;
+    --color-value-native: #005e9b;
+    --color-value-collection: #005e9b;
+    --color-value-promise: #0b6c88;
+    --color-value-file: #456e1c;
+    --color-value-folder: #766111;
+    --color-value-reflinfo: #397027;
+    --color-value-reflection: #106f65;
+    --color-value-polyfill: #905500;
+    --color-syntax-constant: #017eb3;
+    --color-syntax-function: #3b863a;
+    --color-syntax-bracket-2: #2d872d;
+    --color-border-800: #8f8f8f;
+  }
+  .font-sans {
+    font-family: var(--font-sans);
+    letter-spacing: 2%;
+  }
+  .font-mono {
+    font-family: var(--font-mono);
+    /* Chromium draws ligatures only at 0, which --console-letter-spacing sets. */
+    letter-spacing: var(--console-letter-spacing, -1%);
+  }
+
+  * {
+    @apply border-border-500;
+  }
+  html {
+    @apply font-sans;
+  }
+  body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-size: 13px;
+    line-height: 1.5;
+    background-color: var(--color-panel-background-500);
+    color: var(--color-text-500);
+  }
+
+  ::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-panel-background-400);
+    border: 1px solid var(--color-panel-background-600);
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-panel-background-300);
+  }
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+}

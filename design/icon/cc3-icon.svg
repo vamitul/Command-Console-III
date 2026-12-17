@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 16 1028 1028" width="1024" height="1024">
+  <title>Command Console III</title>
+  <defs>
+    <clipPath id="tile">
+      <rect x="20" y="16" width="1028" height="1028" rx="230"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#tile)">
+    <rect x="20" y="16" width="1028" height="1028" fill="#3876C8"/>
+    <path fill="#3BA3E3" d="M20 16H1048V330L20 820Z"/>
+  </g>
+  <g fill="#FFFFFF" transform="translate(203 201) scale(0.62)">
+    <path d="M236.3 98.7 670 533 236.3 968.3A115 115 0 0 1 73.7 805.7L345 533 73.7 261.3A115 115 0 0 1 236.3 98.7Z"/>
+    <rect x="627" y="652" width="100" height="356" rx="50"/>
+    <rect x="777" y="652" width="100" height="356" rx="50"/>
+    <rect x="927" y="652" width="100" height="356" rx="50"/>
+  </g>
+</svg>

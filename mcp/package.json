@@ -1,0 +1,48 @@
+{
+  "name": "@krommatine/cc3-mcp",
+  "version": "1.0.0",
+  "description": "MCP server that lets AI agents run code in Adobe InDesign through Command Console III",
+  "keywords": [
+    "adobe",
+    "claude",
+    "extendscript",
+    "indesign",
+    "mcp",
+    "model-context-protocol",
+    "uxp"
+  ],
+  "homepage": "https://www.krommatine.eu/",
+  "license": "MIT",
+  "author": "Krommatine Systems",
+  "bin": {
+    "cc3-mcp": "dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "vp build",
+    "test": "cd .. && vp test --project mcp",
+    "prepublishOnly": "vp build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.1",
+    "acorn": "^8.19.0",
+    "acorn-walk": "^8.3.5",
+    "ws": "^8.23.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.5",
+    "@types/ws": "^8.18.2",
+    "vite": "catalog:",
+    "vite-plus": "catalog:"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

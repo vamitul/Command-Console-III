@@ -1,0 +1,16 @@
+node_modules/
+dist/
+dist-test/
+.env
+*.log
+.DS_Store
+
+# The whole dictionary for the browser harness (pnpm inspector:fixture --full).
+webview-ui/src/dev/local/
+
+# The release build's usage-data endpoint and build key: never committed.
+.env.release
+
+# The beta package (pnpm package:beta): holds the build key.
+dist-ccx/
+

@@ -1,0 +1,19 @@
+{
+  "plugin": "COMMAND_CONSOLE_III",
+  "name": "Command Console III",
+  "features": {
+    "console_runs_extendscript": {
+      "description": "Console runs in the ExtendScript engine",
+      "max": 100000
+    },
+    "console_runs_uxp": { "description": "Console runs in the UXP engine", "max": 100000 },
+    "agent_runs": {
+      "description": "Runs sent by an AI agent, also counted in their engine's runs",
+      "max": 100000
+    },
+    "inspector_pages": {
+      "description": "Inspector pages visited, as a single total",
+      "max": 100000
+    }
+  }
+}

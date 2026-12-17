@@ -1,0 +1,40 @@
+{
+  "name": "command-console-iii",
+  "version": "1.0.0",
+  "description": "A developer console for Adobe InDesign: run ExtendScript and UXP code and inspect the result",
+  "keywords": [],
+  "license": "MIT",
+  "author": "Krommatine Systems",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -n host,ui -c blue,magenta \"pnpm run dev:host\" \"pnpm run dev:ui\"",
+    "dev:host": "cross-env MODE=dev vp build --watch",
+    "dev:ui": "pnpm --filter ./webview-ui dev",
+    "build": "pnpm --filter ./webview-ui build && pnpm --filter ./mcp build && cross-env MODE=build vp build",
+    "test": "vp test",
+    "test:unit": "vp test --project host --project webview --project mcp",
+    "test:harness": "vp test --project harness"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.1",
+    "@types/node": "^25.9.3",
+    "acorn": "^8.18.0",
+    "concurrently": "^10.0.7",
+    "cross-env": "^10.1.0",
+    "indesign-uxp-types": "^2.0.0",
+    "jsdom": "^25.0.1",
+    "marked": "15.0.12",
+    "playwright-core": "^1.63.0",
+    "vite": "catalog:",
+    "vite-plugin-static-copy": "^4.1.1",
+    "vite-plus": "catalog:",
+    "ws": "^8.23.2"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "^12.8.1",
+      "onFail": "download"
+    }
+  }
+}
