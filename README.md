@@ -4,7 +4,7 @@
 
 A developer console for Adobe InDesign. It is a panel inside InDesign where you type code, run it in either of InDesign's JavaScript engines (**ExtendScript** or **UXP**), and read the result as an expandable tree. A second view, the **Inspector**, documents InDesign's scripting objects from the InDesign you are running. AI agents (Claude Code and other MCP clients) can work in your document through the same panel, once you allow it.
 
-It rewrites Command Console II as a UXP plugin. Requires **InDesign 2026 or later**, on Windows or macOS.
+It rewrites Command Console II as a UXP plugin. Requires **InDesign 2025 or later**, on Windows or macOS.
 
 ## What it does
 
@@ -15,7 +15,7 @@ It rewrites Command Console II as a UXP plugin. Requires **InDesign 2026 or late
 
 ## Use it
 
-Get it from [Adobe Exchange](https://exchange.adobe.com/apps/cc/UXP/9b51f949/), then read the [user guide](docs/guide/README.md): the Console, the two engines, results and copying, the Inspector, Preferences, AI agents, limitations, troubleshooting and privacy. [`CHANGELOG.md`](CHANGELOG.md) lists what changed in each version.
+Get it from [Adobe Exchange](https://exchange.adobe.com/apps/cc/UXP/9b51f949/); its page on [krommatine.eu](https://www.krommatine.eu/plugins/command-console-iii/) shows what it does. Then read the [user guide](docs/guide/README.md): the Console, the two engines, results and copying, the Inspector, Preferences, AI agents, limitations, troubleshooting and privacy. [`CHANGELOG.md`](CHANGELOG.md) lists what changed in each version.
 
 ## Build it
 

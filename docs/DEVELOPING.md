@@ -4,7 +4,7 @@ How to build, run and test the plugin from source, how its pieces fit together, 
 
 ## Set up
 
-You need Node.js, [pnpm](https://pnpm.io/), InDesign 2026 or later, and Adobe's UXP Developer Tool. The browser tests drive the installed Microsoft Edge; set `CC3_BROWSER_CHANNEL=chrome` to use Chrome instead.
+You need Node.js, [pnpm](https://pnpm.io/), InDesign 2025 or later, and Adobe's UXP Developer Tool. The browser tests drive the installed Microsoft Edge; set `CC3_BROWSER_CHANNEL=chrome` to use Chrome instead.
 
 ```sh
 pnpm install
@@ -49,8 +49,6 @@ Every test is a Vitest project, run through `vp test`. Tests import from `vite-p
 - **AI agents** connect through the MCP helper in `mcp/` (published as `@krommatine/cc3-mcp`), which talks to the panel; `src/agents/` holds what the host does for them.
 
 ## Rules the code follows
-
-These are the ones that bite: most fail silently, or only in InDesign.
 
 **The protocol**
 
