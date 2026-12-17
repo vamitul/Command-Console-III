@@ -1,7 +1,7 @@
 /**
  * The ES5+ library methods that ExtendScript lacks, as Babel changes only the syntax. The function
  * takes a bag of constructors and the global object (the tests pass fakes), adds only what is
- * missing, and returns what it added, for the engine to mark as polyfills (CC3-D19). It runs before
+ * missing, and returns what it added, for the engine to mark as polyfills. It runs before
  * every command.
  *
  * ES3 has no Object.defineProperty, so the patches are enumerable: a user's `for..in` over an array
@@ -15,7 +15,7 @@ export const ES_POLYFILLS_FN = String.raw`(function (g) {
   var hasOwn = function (obj, k) {
     return Object.prototype.hasOwnProperty.call(obj, k);
   };
-  /* ExtendScript names every constructed Error subclass "Error" (CC3-F19):
+  /* ExtendScript names every constructed Error subclass "Error":
      only an assigned name sticks. */
   var raise = function (Ctor, name, msg) {
     var e = new Ctor(msg);
@@ -23,7 +23,7 @@ export const ES_POLYFILLS_FN = String.raw`(function (g) {
     throw e;
   };
   /* want() says whether obj[k] is missing, and records it as one this run adds
-     (CC3-T163). Number.parseInt and parseFloat do not use it: they are the native
+    . Number.parseInt and parseFloat do not use it: they are the native
      functions, not polyfills. */
   var slots = [];
   var want = function (obj, k) {
@@ -139,7 +139,7 @@ export const ES_POLYFILLS_FN = String.raw`(function (g) {
   if (want(AP, "fill")) { AP.fill = function (v, start, end) {
     var len = this.length;
     /* The parentheses matter: ExtendScript groups a chained ternary left to
-       right (CC3-R09). */
+       right. */
     var i = start === undefined ? 0 : (start < 0 ? len + start : start);
     var e = end === undefined ? len : (end < 0 ? len + end : end);
     if (i < 0) { i = 0; }
@@ -227,7 +227,7 @@ export const ES_POLYFILLS_FN = String.raw`(function (g) {
         "Object.defineProperty: accessor properties are not supported in ExtendScript (ES3)");
     }
     /* Without "value" only the attributes change, so an existing value must stay:
-       Babel does this to every class's prototype (CC3-F28). */
+       Babel does this to every class's prototype. */
     if ("value" in desc) {
       obj[key] = desc.value;
     } else if (!hasOwn(obj, key)) {

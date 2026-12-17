@@ -79,7 +79,7 @@ describe("PreferencesForm: Max depth", () => {
     expect(input.value).toBe("7");
     expect(input.getAttribute("aria-valuemin")).toBe("1");
     expect(input.getAttribute("aria-valuemax")).toBe("20");
-    expect(input.placeholder).toBe(""); // CC3-R15
+    expect(input.placeholder).toBe("");
   });
 
   it("shows the default 4 for settings from before the setting existed", () => {
@@ -193,8 +193,7 @@ describe("PreferencesForm: the init scripts", () => {
   });
 });
 
-// The host takes only a positive integer as a cap, and drops the whole settings save otherwise
-// (CC3-A06).
+// The host takes only a positive integer as a cap, and drops the whole settings save otherwise.
 describe("PreferencesForm: Max entries and Max history", () => {
   it.for(["Max entries", "Max history"])("%s shows the setting, bounded 10..100000", (label) => {
     renderForm({}, "memory");
@@ -409,7 +408,7 @@ describe("PreferencesForm: keys", () => {
     expect(onOk).not.toHaveBeenCalled();
   });
 
-  it("Esc in an init editor only leaves it; the next Esc cancels (Vlad, 2026-11-26)", async () => {
+  it("Esc in an init editor only leaves it; the next Esc cancels", async () => {
     const { onCancel } = renderForm({}, "extendscript");
     const content = screen.getByLabelText(/ExtendScript init script/);
     content.focus();

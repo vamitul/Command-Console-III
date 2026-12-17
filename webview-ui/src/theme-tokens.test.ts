@@ -43,14 +43,14 @@ const VAR_TOKEN = /--color-([a-z0-9-]+)/g;
  */
 const ALLOW_IDENTICAL: Record<string, string> = {
   "on-accent-500":
-    "text on the solid accent fill: white is the only value that clears 4.5:1 on every theme's accent-600 and hover fill (CC3-A08 holds the ratios)",
+    "text on the solid accent fill: white is the only value that clears 4.5:1 on every theme's accent-600 and hover fill",
 };
 
 function identicalTokens(theme: ThemeCss, allow: Record<string, string>): string[] {
   const out: string[] = [];
   for (const token of theme.tokens) {
     const vals = THEMES.map((t) => theme.values.get(t)?.get(token));
-    if (vals.some((v) => v === undefined)) continue; // not defined per theme: CC3-R12's job
+    if (vals.some((v) => v === undefined)) continue; // not defined per theme: another test's job
     if (new Set(vals).size === 1 && !(token in allow)) out.push(token);
   }
   return out;
@@ -62,8 +62,7 @@ interface Violation {
 }
 
 /**
- * Reports a colour token missing from any of the four blocks, and a palette class
- * (CC3-R13).
+ * Reports a colour token missing from any of the four blocks, and a palette class.
  */
 function checkTokens(theme: ThemeCss, sources: Record<string, string>): Violation[] {
   const out: Violation[] = [];
@@ -190,7 +189,7 @@ describe("theme tokens", () => {
     expect(checkTokens(synthetic, { "index.css": synthetic.rules })).toHaveLength(1);
   });
 
-  it("flags a shade that is no token at all (CC3-F10's background-600)", () => {
+  it("flags a shade that is no token at all (such as background-600)", () => {
     expect(checkTokens(synthetic, { "x.tsx": 'className="bg-background-600"' })).toEqual([
       { file: "x.tsx", what: "`bg-background-600` names no @theme token" },
     ]);
@@ -306,7 +305,7 @@ describe("no hardcoded colours in the panel's source", () => {
   });
 });
 
-describe("contrast clears CC3-D28's floors in every theme and mode", () => {
+describe("contrast clears its floors in every theme and mode", () => {
   const fmt = (s: Shortfall) =>
     `${s.theme}/${s.mode}: ${s.fg} on ${s.bg} is ${s.ratio}, floor ${s.floor} (${s.where})`;
 
@@ -330,7 +329,7 @@ describe("contrast clears CC3-D28's floors in every theme and mode", () => {
       }
   });
 
-  it("high contrast never lowers a token's contrast against the panel (CC3-F83's regression)", () => {
+  it("high contrast never lowers a token's contrast against the panel", () => {
     for (const theme of THEMES) {
       const normal = palette(CSS, theme, "normal");
       const high = palette(CSS, theme, "high");

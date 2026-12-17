@@ -70,8 +70,7 @@ const manifest = {
       allowLocalRendering: "yes",
     },
 
-    // The signature line's logo and Show Documentation open krommatine.eu in the default browser
-    // (CC3-T94).
+    // The signature line's logo and Show Documentation open krommatine.eu in the default browser.
     launchProcess: {
       schemes: ["https"],
       extensions: [],
@@ -97,8 +96,8 @@ export function withTelemetry<M extends { requiredPermissions: object }>(
 }
 
 /**
- * For every build but dev: the webview loads only the bundled pages, so it gets no remote domain
- * (CC3-T152). The bridge must stay `localAndRemote`: with `localOnly`, InDesign 2025 silently drops
+ * For every build but dev: the webview loads only the bundled pages, so it gets no remote domain.
+ * The bridge must stay `localAndRemote`: with `localOnly`, InDesign 2025 silently drops
  * every host-to-page message.
  */
 export function localWebview<M extends { requiredPermissions: { webview: object } }>(m: M): M {

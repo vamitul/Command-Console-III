@@ -29,7 +29,7 @@ export function useOpenMember(loc: Location) {
   return { open, toggle, target };
 }
 
-/** The member filter, by name; the class page is keyed by class, so it resets with it (CC3-F58 defect 13). */
+/** The member filter, by name; the class page is keyed by class, so it resets with it. */
 export function useMemberFilter() {
   const [filter, setFilter] = useState("");
   const f = filter.trim().toLowerCase();

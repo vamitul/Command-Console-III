@@ -3,8 +3,7 @@ import type { ToastId } from "../../../../types/messages";
 
 /**
  * `label` names it where Settings lists the hidden ones; `action` labels the toast's one button,
- * which its owner runs. `body` may be a function of the showing's note (a copy's size,
- * CC3-T55). `always`: it cannot be silenced, so it has no "Don't show again"; `error`: it reports a
+ * which its owner runs. `body` may be a function of the showing's note (a copy's size). `always`: it cannot be silenced, so it has no "Don't show again"; `error`: it reports a
  * failure, in the error colours.
  */
 export const TOAST_TEXT: Record<

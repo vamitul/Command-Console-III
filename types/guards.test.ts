@@ -739,7 +739,7 @@ describe("the panel's contrast", () => {
     );
   });
 
-  it("mergeSettings takes the Inspector's contrast from before CC3-T88 when there is no panel one", () => {
+  it("mergeSettings takes the Inspector's contrast of older versions when there is no panel one", () => {
     const old = { inspector: { ...DEFAULT_INSPECTOR_SETTINGS, contrast: "high" } };
     expect(mergeSettings(defaults, old).contrast).toBe("high");
     expect(mergeSettings(defaults, { ...old, contrast: "normal" }).contrast).toBe("normal");

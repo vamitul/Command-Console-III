@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vite-plus/test";
 import { toFields, toTelemetryChoice, toTelemetryView } from "./telemetry-protocol";
 
-/** The form's protocol guards: consent is never guessed at (R26). */
+/** The form's protocol guards: consent is never guessed at. */
 
 describe("toTelemetryChoice", () => {
   it("keeps known fields once, in form order", () => {

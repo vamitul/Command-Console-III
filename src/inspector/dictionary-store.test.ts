@@ -81,14 +81,14 @@ const currentMeta = (chars = 10) =>
     chars,
   });
 
-/** A meta written before CC3-T76: no DOM name or time. */
+/** A meta an older version wrote: no DOM name or time. */
 const legacyMeta = (chars = 10) => {
   const { domName: _n, domTime: _t, ...rest } = JSON.parse(currentMeta(chars));
   return JSON.stringify(rest);
 };
 
 describe("generating the dictionary", () => {
-  it("lists, then reads the classes in batches, reporting progress up to the total (CC3-F58 defect 10)", async () => {
+  it("lists, then reads the classes in batches, reporting progress up to the total", async () => {
     const { store, calls, statuses } = setup();
     await store.ensure();
     expect(calls).toEqual([
@@ -272,7 +272,7 @@ describe("the cache", () => {
     expect(statuses.some((st) => st.state === "generating")).toBe(false);
   });
 
-  it("a meta from before CC3-T76 that matches the rest gets this DOM, silently and current", async () => {
+  it("an older version's meta that matches the rest gets this DOM, silently and current", async () => {
     const { store, calls, mem, statuses } = setup();
     mem.store.set(DICTIONARY_FILE, "x".repeat(10));
     mem.store.set(DICTIONARY_META_FILE, legacyMeta());
@@ -284,7 +284,7 @@ describe("the cache", () => {
     );
   });
 
-  it("a meta from before CC3-T76 for another InDesign is stale and kept as it is (negative)", async () => {
+  it("an older version's meta for another InDesign is stale and kept as it is (negative)", async () => {
     const { store, mem, statuses } = setup();
     const old = JSON.stringify({ ...JSON.parse(legacyMeta()), appVersion: "21.5.0.1" });
     mem.store.set(DICTIONARY_FILE, "x".repeat(10));
@@ -384,7 +384,7 @@ describe("the cache", () => {
   });
 });
 
-describe("failures never lock anything (CC3-F58 defect 8)", () => {
+describe("failures never lock anything", () => {
   it("an engine failure on the list reports failed, and a retry works", async () => {
     const { store, run, statuses } = setup();
     run.mockResolvedValueOnce({ ok: false, message: "no $.dictionary" });

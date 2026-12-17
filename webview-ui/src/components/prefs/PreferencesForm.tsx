@@ -323,8 +323,7 @@ export function PreferencesForm({
         if (inEditor) (document.activeElement as HTMLElement | null)?.blur();
         else cancel();
       } else if (e.key === "Enter") {
-        // These use Enter themselves: for a newline, to press a button, or to open a list or a fold
-        // (CC3-T168).
+        // These use Enter themselves: for a newline, to press a button, or to open a list or a fold.
         if (
           t instanceof HTMLTextAreaElement ||
           t instanceof HTMLButtonElement ||

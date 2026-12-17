@@ -57,8 +57,7 @@ export type Envelope =
    */
   | { dataType: "REFLECTION"; response: { name: string; members: Record<string, Envelope> } }
   /**
-   * ES: one property, method or argument. Only a method has `arguments` among its members
-   * (CC3-F46).
+   * ES: one property, method or argument. Only a method has `arguments` among its members.
    */
   | {
       dataType: "REFLINFO";
@@ -178,8 +177,8 @@ export interface ExecuteResult {
   sandbox?: SandboxReport;
   abandoned?: true;
   /**
-   * For a failed agent run outside the sandbox: whether it had already changed an open document
-   * (CC3-T134). Absent when unknown.
+   * For a failed agent run outside the sandbox: whether it had already changed an open document.
+   * Absent when unknown.
    */
   documentChanged?: boolean;
 }
@@ -191,8 +190,7 @@ export interface ExecuteResult {
  */
 export interface SandboxReport {
   /**
-   * `modified` is read before the copy is made: copying a never-saved document marks it modified
-   * (CC3-F104).
+   * `modified` is read before the copy is made: copying a never-saved document marks it modified.
    */
   document: { name: string; specifier: string | null; modified: boolean };
   /** Absent when the close step did not answer. */

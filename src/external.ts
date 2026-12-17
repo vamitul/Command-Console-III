@@ -7,7 +7,7 @@ export const DOCS_URL = "https://www.krommatine.eu/plugins/command-console-iii/"
 
 /**
  * Needs the manifest's launchProcess https scheme. A refusal (permission, a declined consent
- * prompt) is warned and goes no further (R26): a rejected openExternal must not surface as an
+ * prompt) is warned and goes no further: a rejected openExternal must not surface as an
  * unhandled rejection in InDesign.
  */
 export function openExternal(url: string): void {

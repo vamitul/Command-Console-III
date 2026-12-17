@@ -17,8 +17,8 @@ export const TELEMETRY_LINKS: readonly TelemetryLink[] = ["privacy", "newsletter
 /** Sent by the host at panel start and after every change. */
 export interface TelemetryView {
   /**
-   * What the form asks about: everything before the first choice, then only what an update adds
-   * (KTM-D04). Null: no form.
+   * What the form asks about: everything before the first choice, then only what an update adds.
+   * Null: no form.
    */
   ask: TelemetryField[] | null;
   offered: TelemetryField[];

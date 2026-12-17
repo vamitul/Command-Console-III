@@ -72,7 +72,7 @@ describe("transpileForExtendScript", () => {
   }
 });
 
-describe("nested ternaries come out parenthesised (CC3-R09 on user code)", () => {
+describe("nested ternaries come out parenthesised (on user code)", () => {
   it("parenthesises a bare else-branch chain, every link", async () => {
     expect(await code("x = a ? b : c ? d : e;")).toBe("x = a ? b : (c ? d : e);");
     expect(await code("x = a ? 1 : b ? 2 : c ? 3 : d ? 4 : 5;")).toBe(

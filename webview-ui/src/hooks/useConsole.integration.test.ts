@@ -390,8 +390,7 @@ describe("useConsole under StrictMode", () => {
   });
 });
 
-// The mock host raises the hint for a UXP command that returns a Promise, as the real host does
-// (CC3-T48).
+// The mock host raises the hint for a UXP command that returns a Promise, as the real host does.
 describe("useConsole — toasts a result raises", () => {
   beforeEach(() => {
     installMockHost({ latencyMs: 0, persist: false, toolbar: false });

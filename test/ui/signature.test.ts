@@ -1,5 +1,5 @@
 // The click is caught before the bridge, so the real panel opens no browser here: that the host
-// opens it is CC3-F87, measured once by hand.
+// opens it was checked once by hand.
 import { describe, expect } from "vite-plus/test";
 import { it } from "../support/ui";
 import type { Panel } from "../support/panel";

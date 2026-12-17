@@ -284,8 +284,7 @@ export function useConsole({
   }, []);
 
   /**
-   * The caller must have set the gate. `prepared` is code that already went through Babel
-   * (CC3-T97).
+   * The caller must have set the gate. `prepared` is code that already went through Babel.
    */
   const runCode = (
     input: string,
@@ -296,8 +295,7 @@ export function useConsole({
     agentRun?: { call: AgentCall; babel?: boolean },
   ): string => {
     const requestId = crypto.randomUUID();
-    // Registered before the send: if the send throws, the agent's call must be found to fail it
-    // (CC3-T156).
+    // Registered before the send: if the send throws, the agent's call must be found to fail it.
     agentQueue.beginRun(requestId, agentRun);
     appendEntryCapped({
       requestId,

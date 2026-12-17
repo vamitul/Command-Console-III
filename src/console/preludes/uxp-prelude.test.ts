@@ -1109,8 +1109,7 @@ describe("uxp engine script: bridge writes", () => {
   });
 });
 
-// doScript damages an emoji, a lone surrogate and a NUL in an argument, so strings travel encoded
-// (CC3-F35).
+// doScript damages an emoji, a lone surrogate and a NUL in an argument, so strings travel encoded.
 describe("uxp engine script: encoded arguments", () => {
   const cp = String.fromCodePoint;
   const E = cp(0x1f600);

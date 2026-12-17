@@ -232,8 +232,7 @@ export function openPreferences(host: PrefsHost, resume?: PrefsResume): boolean 
     bridge.registerReceiver("PREFS_LOAD_INIT", fileStep("load"));
     bridge.registerReceiver("PREFS_SAVE_INIT", fileStep("save"));
 
-    // The dialog closes so the panel can show the generation, then reopens on the same draft
-    // (CC3-T76).
+    // The dialog closes so the panel can show the generation, then reopens on the same draft.
     bridge.registerReceiver(
       "PREFS_REGENERATE",
       guarded("PREFS_REGENERATE", (payload: unknown) => {

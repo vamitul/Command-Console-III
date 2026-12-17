@@ -2,8 +2,8 @@ import { ARG_DAMAGED } from "../script-args";
 import { ENGINE_HEAD } from "./engine-head";
 
 /**
- * Lists an object's properties, or the items of one of its collections, for an agent; read-only
- * (CC3-T98). Args: [0] the bridge-file path, [1] the target's specifier ("" for the
+ * Lists an object's properties, or the items of one of its collections, for an agent; read-only.
+ * Args: [0] the bridge-file path, [1] the target's specifier ("" for the
  * application), [2] the property whose items to list ("" for the target's properties), [3] the
  * offset, [4] the limit. Answers messages.ts's `AgentInspection`.
  *

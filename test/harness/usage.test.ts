@@ -1,5 +1,5 @@
-// Harness only. The real panel's dev and test builds have no usage data at all
-// (KTM-D07), so the mock stands in: `?telemetry=ask` is a first start, `?notice=1` an incident
+// Harness only. The real panel's dev and test builds have no usage data at all,
+// so the mock stands in: `?telemetry=ask` is a first start, `?notice=1` an incident
 // notice.
 import { describe, expect } from "vite-plus/test";
 import { it } from "../support/ui";

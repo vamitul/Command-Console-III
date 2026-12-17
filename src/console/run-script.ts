@@ -64,8 +64,8 @@ async function getBridgeBase(): Promise<string> {
 }
 
 /**
- * Each run has its own bridge file, because an abandoned script may still write to its one
- * (CC3-T112). The load time keeps the names apart across panel reloads.
+ * Each run has its own bridge file, because an abandoned script may still write to its one.
+ * The load time keeps the names apart across panel reloads.
  */
 const BRIDGE_SESSION = Date.now().toString(36);
 let bridgeCount = 0;
@@ -142,8 +142,7 @@ export const runScript: RunScript = async ({ init, code }, engine, opts = {}) =>
         encodeArg(undoName),
         maxDepth,
         helperEndLine,
-        // args[7] and args[8], UXP only. Strings, because COM turns a boolean into "FALSE"
-        // (CC3-F51).
+        // args[7] and args[8], UXP only. Strings, because COM turns a boolean into "FALSE".
         ...(isEs ? [] : [awaitsArg(code, ast), awaitsArg(init)]),
         // args[7] for ES, args[9] for UXP; only a sandbox run sends it.
         ...(sandboxId > 0 ? [sandboxId] : []),
@@ -345,8 +344,7 @@ type DoneLine = Extract<BridgeMessage, { t: "done" }>;
  * In UXP, doScript returns while the script is still running, so only the done line ends the wait.
  * There is no timeout: user code may run long, and the user can stop waiting.
  *
- * Keep the engine scripts constant and pass per-call data as args: both engines cache the scripts
- * (CC3-R06).
+ * Keep the engine scripts constant and pass per-call data as args: both engines cache the scripts.
  */
 async function runEngineScript(
   call: EngineCall,

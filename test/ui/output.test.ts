@@ -97,8 +97,7 @@ it(":cls with an unknown scope clears nothing and says so", async ({ panel }) =>
   expect(await panel.entryCount()).toBe(before + 1);
 });
 
-// All shows both engines with tinted tags. An engine filter hides the other engine and the tint
-// (CC3-D10).
+// All shows both engines with tinted tags. An engine filter hides the other engine and the tint.
 it("the filter hides the other engine, and only All tints the tags", async ({ panel }) => {
   const filter = await panel.filter();
   const engine = await panel.engine();

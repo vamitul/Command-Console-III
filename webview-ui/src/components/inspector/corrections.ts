@@ -12,15 +12,13 @@ import { helpTexts } from "./model";
 
 /**
  * The Inspector shows the corrected text and type, and InDesign's own in a tooltip. The page
- * applies the corrections when it reads the dictionary, so the cache keeps InDesign's text
- * (CC3-T74).
+ * applies the corrections when it reads the dictionary, so the cache keeps InDesign's text.
  *
  * A key is `Class.member` or `Class.method(argument)`. `*` stands for any class, and `Class+` for a
- * class and its subclasses. `source` is the evidence for the correction.
+ * class and its subclasses.
  */
 interface Fix {
   keys: string[];
-  source: string;
   why: string;
   fix: (item: Member | Argument) => Partial<HelpText> & { type?: TypeInfo; obsolete?: true };
 }
@@ -73,7 +71,6 @@ const withNull = (t: TypeInfo): TypeInfo =>
 export const FIXES: Fix[] = [
   {
     keys: ["*.transform(from)"],
-    source: "CC3-F78",
     why: "InDesign's help calls it a temporary origin and lists its forms as a flat list of types",
     fix: (a) => ({
       help: "The origin of the transformation, the point that stays where it is: any location.",
@@ -83,7 +80,6 @@ export const FIXES: Fix[] = [
   },
   {
     keys: ["*.resolve(location)"],
-    source: "CC3-F78",
     why: "InDesign's help lists its forms as a flat list of types",
     fix: (a) => ({
       help: "The location to resolve.",
@@ -93,7 +89,6 @@ export const FIXES: Fix[] = [
   },
   {
     keys: ["*.resize(from)"],
-    source: "CC3-F78",
     why: "InDesign's help lists its forms as a flat list of types, its grammar in AppleScript's braces",
     fix: (a) => ({
       help: "The origin of the resize, the point that stays where it is: any location.",
@@ -103,7 +98,6 @@ export const FIXES: Fix[] = [
   },
   {
     keys: ["*.resize(in)", "*.reframe(in)"],
-    source: "CC3-F71",
     why: "InDesign's help gives the array's type as prose",
     fix: (a) => ({
       supplements: (a.supplements ?? []).map((s) =>
@@ -131,7 +125,6 @@ export const FIXES: Fix[] = [
       "*.removeEventListener(captures)",
       "EventListeners.add(captures)",
     ],
-    source: "CC3-F71",
     why: "InDesign ignores it",
     fix: () => ({ obsolete: true }),
   },
@@ -165,7 +158,6 @@ export const FIXES: Fix[] = [
       "TableStyle.rightColumnRegionCellStyle",
       "Document.selectionKeyObject",
     ],
-    source: "CC3-F75",
     why: "it reads null when empty, which InDesign's help does not say",
     fix: (m) => ({ type: withNull(m.type) }),
   },

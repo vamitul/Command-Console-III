@@ -37,8 +37,7 @@ const HOST_TOOLS: Record<AgentTool, { selects: boolean; what: string }> = {
 };
 
 /**
- * `babel` says whether an ExtendScript run went through Babel. The helper's pre-check needs it
- * (CC3-T100).
+ * `babel` says whether an ExtendScript run went through Babel. The helper's pre-check needs it.
  */
 export function agentRunValue(result: ExecuteResult, babel?: boolean) {
   return {
@@ -252,8 +251,7 @@ export class AgentQueue {
   }
 
   /**
-   * `selects`: the call may have changed the selection, so the settle time counts from now
-   * (CC3-T101).
+   * `selects`: the call may have changed the selection, so the settle time counts from now.
    */
   private release(selects = true): void {
     this.gate = false;

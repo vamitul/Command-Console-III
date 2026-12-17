@@ -55,7 +55,7 @@ describe("ExtendScript source is ES3", () => {
     });
   }
 
-  it("the ES3 parse rejects every modern form CC3-R08 names", () => {
+  it("the ES3 parse rejects every form newer than ES3", () => {
     for (const modern of [
       "let x = 1;",
       "const x = 1;",
@@ -95,7 +95,7 @@ describe("ExtendScript source parenthesises nested ternaries", () => {
     });
   }
 
-  it("flags a ternary in the else branch — the CC3-F06 misparse", () => {
+  it("flags a ternary in the else branch — the form ExtendScript misparses", () => {
     expect(unparenthesisedNestedTernaries("x = a ? b : c ? d : e;")).toEqual([
       { branch: "else", line: 1, text: "c ? d : e" },
     ]);

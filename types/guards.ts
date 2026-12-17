@@ -680,8 +680,7 @@ export function toExecuteResult(v: unknown): ExecuteResult | null {
   if (path) out.path = path;
   const toasts = toToastIds(v.toasts);
   if (toasts.length > 0) out.toasts = toasts;
-  // Not checked: the host built it from checked data, and it goes to the agent, not to the display
-  // (CC3-T102).
+  // Not checked: the host built it from checked data, and it goes to the agent, not to the display.
   if (isObject(v.sandbox)) out.sandbox = v.sandbox as unknown as SandboxReport;
   // Only a failed result has these two.
   if (v.abandoned === true && !out.ok) out.abandoned = true;

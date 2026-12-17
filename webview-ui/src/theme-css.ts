@@ -1,6 +1,6 @@
 /**
- * Reads index.css's colour tokens for the theme tests and the contrast tests
- * (CC3-D28). Nothing in the panel imports it.
+ * Reads index.css's colour tokens for the theme tests and the contrast tests.
+ * Nothing in the panel imports it.
  */
 
 export const THEMES = ["darkest", "dark", "light", "lightest"] as const;

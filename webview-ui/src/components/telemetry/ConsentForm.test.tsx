@@ -16,7 +16,7 @@ import {
   UsagePage,
 } from "./ConsentForm";
 
-// The usage-data consent form: KTM-D03's rules, each with its negative.
+// The usage-data consent form: its rules, each with its negative.
 
 const VIEW: TelemetryView = {
   ask: ["versions", "coinstalled", "features"],
@@ -41,7 +41,7 @@ function firstRun(view: Partial<TelemetryView> = {}) {
   return onAnswer;
 }
 
-describe("the tree's rule (Vlad, 2026-10-15)", () => {
+describe("the tree's rule", () => {
   const OFF = { share: false, fields: [] as TelemetryField[] };
   const all = VIEW.offered;
 

@@ -24,7 +24,7 @@ it("a plain value raises no hint (negative)", async ({ panel }) => {
   expect(await toast(panel).count()).toBe(0);
 });
 
-// CC3-T08: $M is not kept on the UXP engine. `typeof $M` reads it and changes nothing, so the
+// $M is not kept on the UXP engine. `typeof $M` reads it and changes nothing, so the
 // ExtendScript session's own $M is left as it was.
 const MEMORY = '[data-toast="uxp-no-session-memory"]';
 

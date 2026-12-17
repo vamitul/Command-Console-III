@@ -8,8 +8,7 @@ import {
 import { CONSENT_VERSION, NOTICE_TEXT } from "./texts";
 
 /**
- * The behaviour is in KTM-D02 to KTM-D05, the wire format in KTM-D12 and the collector's README
- * (CC3-T95). This file must not depend on the plugin: it is handed its config and its
+ * This file must not depend on the plugin: it is handed its config and its
  * platform (TelemetryDeps).
  *
  * Nothing is written or sent before the user's choice. The state is one JSON file outside

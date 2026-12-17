@@ -392,8 +392,7 @@ const __parse = (r) => {
     const walked = walkObj(r);
     const cls = __className(r);
     if (Object.keys(walked).length === 0 && cls !== "Object") {
-      // No fields at all: its class, and its text when that says more than [object Class]
-      // (CC3-F15).
+      // No fields at all: its class, and its text when that says more than [object Class].
       const text = __textOf(r);
       return {
         dataType: "INSTANCE",
@@ -405,8 +404,7 @@ const __parse = (r) => {
       : { dataType: "OBJECT", response: walked, className: cls };
   });
 };
-// A value that cannot be read at all, such as a revoked Proxy, becomes an error in its place
-// (CC3-R26).
+// A value that cannot be read at all, such as a revoked Proxy, becomes an error in its place.
 const parseResponse = (r) => {
   try {
     return __parse(r);
@@ -530,8 +528,8 @@ const __start = (fn) => {
   if ("thrown" in __started) throw __started.thrown;
   return __started.value;
 };
-// The value comes back wrapped, because an async function would await a returned Promise
-// (CC3-T48). A synchronous throw comes back as { thrown } and not as a rejection: InDesign 22.0
+// The value comes back wrapped, because an async function would await a returned Promise.
+// A synchronous throw comes back as { thrown } and not as a rejection: InDesign 22.0
 // crashes on a Promise rejected with an Error whose stack has a throwing toString.
 const __startBody = async (fn, awaits) => {
   if (awaits) return { value: await __start(fn) };

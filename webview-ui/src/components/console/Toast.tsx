@@ -13,8 +13,8 @@ const reducedMotion = () =>
 
 /**
  * It drains for TOAST_MS along its bottom edge; the pointer on it pauses the drain. With reduced
- * motion nothing moves and it stays until closed. Every way out fades first, then calls back
- * (CC3-T54). The action button shows only when `onAction` is given.
+ * motion nothing moves and it stays until closed. Every way out fades first, then calls back.
+ * The action button shows only when `onAction` is given.
  */
 export function Toast({
   toast,

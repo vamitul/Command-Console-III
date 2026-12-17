@@ -29,7 +29,7 @@ function split(raw: string): Files {
   }
 }
 
-/** A string is a whole state, as `console.json` and `settings.json` held it before CC3-T184. */
+/** A string is a whole state, as `console.json` and `settings.json` held it in older versions. */
 function memoryIO(initial: string | Files | null = null) {
   const io: StateIO & {
     files: Files;
@@ -163,7 +163,7 @@ describe("createStateStore", () => {
     expect(store.getState().entries).toHaveLength(2); // only the history collapses
   });
 
-  it("defaults both caps to 10,000 (CC II parity — CC3-A06)", () => {
+  it("defaults both caps to 10,000 (as in Command Console II)", () => {
     expect(defaultSettings.maxEntries).toBe(10_000);
     expect(defaultSettings.maxHistory).toBe(10_000);
   });

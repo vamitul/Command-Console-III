@@ -301,8 +301,7 @@ describe("the helper's link to the panel, on demand", () => {
     expect(panel.counts).toEqual([0, 1, 0, 1]);
   });
 
-  // The slow call is held until the test has looked. A fixed time could run out on a loaded machine
-  // (CC3-T134).
+  // The slow call is held until the test has looked. A fixed time could run out on a loaded machine.
   it("stays linked while a call outlasts the idle time", async () => {
     let release = () => {};
     const held = new Promise<void>((r) => (release = r));

@@ -167,8 +167,7 @@ describe("es engine script: exactly one done line on every path", () => {
     expect(r.done).toMatchObject({ ok: true, result: { dataType: "UNDEFINED" } });
   });
 
-  // The engine lives as long as InDesign runs, so it can hold an older plugin's serializer
-  // (CC3-F07).
+  // The engine lives as long as InDesign runs, so it can hold an older plugin's serializer.
   for (const [label, stale] of [
     ["one with only parseResponse", "{ parseResponse: C.parseResponse }"],
     [
@@ -218,7 +217,7 @@ describe("es engine script: exactly one done line on every path", () => {
   it("ES_ENGINE_VERSION is pinned to the engine script's hash", () => {
     const pinned = {
       version: 3,
-      sha256: "7de09a6a3e58ea53b59b9b1f28e1ed23a09cbae41cd9f08b8f29d44c144508e6",
+      sha256: "7dad99a2d508560d9393a2243ec3d64c27bb135276972e487381ecd40f324223",
     };
     expect({
       version: ES_ENGINE_VERSION,
@@ -327,8 +326,7 @@ describe("es engine script: the nesting-depth guard", () => {
   });
 });
 
-// doScript damages an emoji, a lone surrogate and a NUL in an argument, so strings travel encoded
-// (CC3-F35).
+// doScript damages an emoji, a lone surrogate and a NUL in an argument, so strings travel encoded.
 describe("es engine script: encoded arguments", () => {
   const cp = String.fromCodePoint;
   const E = cp(0x1f600);

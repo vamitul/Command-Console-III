@@ -85,7 +85,7 @@ describe("App receivers", () => {
     expect(document.body.dataset.contrast).toBe("high");
     restore({});
     expect(document.body.dataset.contrast).toBeUndefined();
-    // Settings saved before CC3-T88 kept it in the Inspector's block.
+    // Settings of older versions kept it in the Inspector's block.
     restore({ inspector: { fontSize: 12, density: "compact", contrast: "high" } });
     expect(document.body.dataset.contrast).toBe("high");
     restore({ contrast: "loud" });

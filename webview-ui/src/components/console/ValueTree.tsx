@@ -36,9 +36,8 @@ import {
  * Values behave here as they do in the Chrome DevTools console.
  *
  * A typed value shows a tinted chip with what the engine returned (`File`, `Map(2)`), then the
- * console's own help in italic brackets (`[C:\a.txt]`). Primitives are bold, without a chip
- * (CC3-T49). Names of native, collection, enum and reflection values link to the Inspector
- * (CC3-D26).
+ * console's own help in italic brackets (`[C:\a.txt]`). Primitives are bold, without a chip.
+ * Names of native, collection, enum and reflection values link to the Inspector.
  */
 
 const PREVIEW_CHILD_LIMIT = 5;
@@ -798,8 +797,8 @@ class RenderGuard extends Component<{ value: unknown; children: ReactNode }, { f
 }
 
 /**
- * `path` is where the command's result was read from. It settles which enums its values belong to
- * (CC3-T77). `source` is the command as typed, which ranks the guesses.
+ * `path` is where the command's result was read from. It settles which enums its values belong to.
+ * `source` is the command as typed, which ranks the guesses.
  */
 export function ValueTree({
   path,

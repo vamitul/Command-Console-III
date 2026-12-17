@@ -81,7 +81,7 @@ class DocumentPreference extends Native {
 }
 
 type Make<T> = (name: string | string[], valid: boolean) => T;
-/** How a collection's length answers once its parent is gone: CC3-F31 measured "undefined". */
+/** How a collection's length answers once its parent is gone: "undefined", as measured. */
 type Stale = false | "undefined" | "throws";
 const nameOf = (x: object) => (x as { name?: unknown }).name;
 class Collection<T extends object> extends DomBase {

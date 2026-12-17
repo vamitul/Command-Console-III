@@ -92,7 +92,7 @@ describe("parentTokens", () => {
     ]);
   });
 
-  it("is null when the pattern does not match, never the whole help as one type (CC3-F58 defect 4)", () => {
+  it("is null when the pattern does not match, never the whole help as one type", () => {
     expect(parentTokens("The parent of the object.")).toBeNull();
     expect(parentTokens("Some unrelated help (a note).")).toBeNull();
   });
@@ -304,7 +304,7 @@ describe("labelledClauseTokens", () => {
   });
 });
 
-// Help texts from InDesign 2025's dictionary; the reads they model are CC3-F75's.
+// Help texts from InDesign 2025's dictionary; the reads they model were measured there.
 describe("a property's read and write sides", () => {
   it("reads Can return, and keeps what only a write takes apart", () => {
     const t = prop(

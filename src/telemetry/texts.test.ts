@@ -19,7 +19,7 @@ describe("the consent texts", () => {
     expect(SIGNED[CONSENT_VERSION]).toBe(hash);
   });
 
-  it("every row fits one line: a short name and a short detail (Vlad, 2026-10-15)", () => {
+  it("every row fits one line: a short name and a short detail", () => {
     for (const { label, detail } of [...Object.values(FIELD_TEXT), FORM_TEXT.basic])
       expect(`${label} — ${detail}`.length).toBeLessThanOrEqual(64);
   });

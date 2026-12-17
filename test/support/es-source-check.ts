@@ -1,4 +1,5 @@
-// Static checks for CC3-R08 and CC3-R09, used on the engine scripts and on Babel's output. They
+// Static checks that source is ES3 and groups a nested ternary or an `&&` in an `||` in
+// parentheses, used on the engine scripts and on Babel's output. They
 // parse with acorn, so a `?` or a `let` inside a string, a comment or a regex literal is never a
 // hit.
 import { parse, tokenizer } from "acorn";
@@ -14,7 +15,7 @@ export function parseEs3(source: string): AstNode {
     sourceType: "script",
     // ExtendScript accepts reserved words as property names (`o.default`).
     allowReserved: true,
-    // Keep parentheses as ParenthesizedExpression nodes: CC3-R09 is about them.
+    // Keep parentheses as ParenthesizedExpression nodes: the grouping check is about them.
     preserveParens: true,
     locations: true,
   }) as unknown as AstNode;

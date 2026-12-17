@@ -2,8 +2,8 @@ import { spawn } from "node:child_process";
 import { yearOfMajor } from "./folders";
 
 /**
- * Captures InDesign's window from outside, so a dialog that blocks the script engine still shows
- * (CC3-T99). PrintWindow paints each of InDesign's windows even when it is covered; a copy of the
+ * Captures InDesign's window from outside, so a dialog that blocks the script engine still shows.
+ * PrintWindow paints each of InDesign's windows even when it is covered; a copy of the
  * screen would show whatever app lies over InDesign. Windows only.
  */
 

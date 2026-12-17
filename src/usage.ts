@@ -13,8 +13,8 @@ import {
 } from "./telemetry/uxp";
 
 /**
- * Defined by vite.config.ts from `.env.release`, and only in a release build (`pnpm build:release`,
- * KTM-D07). In every other build the client is off: no form, no file, no network.
+ * Defined by vite.config.ts from `.env.release`, and only in a release build (MODE=release). In
+ * every other build the client is off: no form, no file, no network.
  */
 declare const __KTM_TELEMETRY__: { endpoint: string; key: string; beta: boolean } | undefined;
 

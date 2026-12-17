@@ -81,7 +81,7 @@ function makeEntries(count: number): UiConsoleEntry[] {
   }));
 }
 
-describe("ConsoleOutput windowing (CC3-A07 — bounded DOM regardless of history depth)", () => {
+describe("ConsoleOutput windowing (bounded DOM regardless of history depth)", () => {
   it("mounts far fewer entries than the total when the list is large", () => {
     const entries = makeEntries(500);
     render(<ConsoleOutput entries={entries} showEngineTags={false} />);

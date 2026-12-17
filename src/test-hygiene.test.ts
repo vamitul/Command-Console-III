@@ -7,7 +7,7 @@ import { describe, expect, it } from "vite-plus/test";
  * A known defect is `it.fails("… [O##]")`, which fails the run the day it starts passing.
  *
  * A conditional skip is legitimate only where the test needs an InDesign state the run cannot make
- * for itself (one of Vlad's saved documents, or no document at all). Each is listed below
+ * for itself (a saved document, or no document at all). Each is listed below
  * with its reason; an entry that matches nothing fails too, so the list cannot go stale.
  */
 

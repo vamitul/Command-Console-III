@@ -82,7 +82,7 @@ JSON.stringify(new Map()); typeof Promise === "undefined";`),
     ]);
   });
 
-  it("leaves R09's groupings to Babel's plugins", () => {
+  it("leaves the ternary and && / || groupings to Babel's plugins", () => {
     expect(on("a ? b : c ? d : e; x || y && z; p | q & r;")).toEqual([]);
   });
 });

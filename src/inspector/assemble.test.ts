@@ -135,11 +135,11 @@ describe("assembleDictionary", () => {
     ]).classes[0];
     expect(odd.kind).toBe("collection");
     expect(odd.baseClass).toBeUndefined();
-    // A collection keeps its `length` (CC3-F58 defect 1).
+    // A collection keeps its `length`.
     expect(cls("Pages").properties.map((m) => m.name)).toEqual(["length"]);
   });
 
-  it("splits help into its description, full stop kept (CC3-F58 defect 3), and supplements", () => {
+  it("splits help into its description, full stop kept, and supplements", () => {
     expect(cls("Page").properties[1]).toMatchObject({
       help: "The swatch.",
       supplements: [{ kind: "types", label: "Can also accept", text: "String." }],
@@ -218,7 +218,7 @@ describe("assembleDictionary", () => {
   });
 });
 
-describe("relations (CC3-F58 defect 6)", () => {
+describe("relations", () => {
   it("lists subclasses by the superclass", () => {
     expect(cls("Swatch").relations.subclasses).toEqual(["Color"]);
     expect(cls("Color").relations.subclasses).toEqual([]);

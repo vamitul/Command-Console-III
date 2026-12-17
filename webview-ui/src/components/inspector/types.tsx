@@ -258,8 +258,7 @@ export function HelpBlock({
 }
 
 /**
- * The console's hover card uses this too, so it must not depend on the Inspector's context
- * (CC3-T68).
+ * The console's hover card uses this too, so it must not depend on the Inspector's context.
  */
 export function HelpParts({
   item,
@@ -688,8 +687,7 @@ function refsText(refs: TypeRef[]): string {
 }
 
 /**
- * Marks an item that CC3 corrected. The tooltip says why, and what InDesign's dictionary says
- * (CC3-T74).
+ * Marks an item that CC3 corrected. The tooltip says why, and what InDesign's dictionary says.
  */
 export function CorrectionMark({ item }: { item: Member | Argument }) {
   const title = correctionTitle(item, typeText);

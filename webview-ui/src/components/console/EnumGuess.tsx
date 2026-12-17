@@ -12,8 +12,7 @@ import { consoleType, LinkTabStops, placeCard, type CardPlace } from "./Inspecto
 
 /**
  * Lists the candidates, likeliest first, with the pick marked. The list takes focus when
- * it opens. A click or focus outside, Escape, a scroll of the output or a resize closes it
- * (CC3-T168).
+ * it opens. A click or focus outside, Escape, a scroll of the output or a resize closes it.
  */
 export function EnumGuess({
   pick,

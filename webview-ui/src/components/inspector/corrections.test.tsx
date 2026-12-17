@@ -27,9 +27,9 @@ const full = new Set(
 describe("the list", () => {
   const keys = FIXES.flatMap((f) => f.keys.map((key) => ({ key, f })));
 
-  it("every key parses, and every fix cites a brain entry", () => {
+  it("every key parses, and every fix says why", () => {
     for (const { key, f } of keys) expect(parseKey(key), key).not.toBeNull();
-    for (const f of FIXES) expect(f.source).toMatch(/^CC3-[A-Z]\d+$/);
+    for (const f of FIXES) expect(f.why).not.toBe("");
     expect(parseKey("transform(from)")).toBeNull();
     expect(parseKey("*.transform(from")).toBeNull();
   });
@@ -143,13 +143,11 @@ describe("the fixes", () => {
     const d = correctDictionary(raw, [
       {
         keys: ["PageItem.parentPage"],
-        source: "CC3-F75",
         why: "one",
         fix: (m) => ({ help: "first" }),
       },
       {
         keys: ["PageItem+.parentPage"],
-        source: "CC3-F75",
         why: "two",
         fix: (m) => ({ help: `${m.help} second` }),
       },
@@ -165,7 +163,6 @@ describe("the fixes", () => {
     const d = correctDictionary(raw, [
       {
         keys: ["PageItem.parentPage"],
-        source: "CC3-F75",
         why: "boom",
         fix: () => {
           throw new Error("boom");
@@ -181,7 +178,6 @@ describe("the fixes", () => {
     const d = correctDictionary(raw, [
       {
         keys: ["parentPage", "Nowhere.parentPage"],
-        source: "CC3-F75",
         why: "x",
         fix: () => ({ help: "x" }),
       },

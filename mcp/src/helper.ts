@@ -12,8 +12,7 @@ import { removePending, sweepTemp } from "./temp";
 import { createServer } from "./tools";
 
 /**
- * The helper starts idle: no panel can find it or link to it until a tool needs the panel
- * (CC3-T141).
+ * The helper starts idle: no panel can find it or link to it until a tool needs the panel.
  */
 
 /** How often to look for version folders that CC3 created after the helper started. */

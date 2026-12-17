@@ -12,10 +12,9 @@ import { errorMessage, isObject as isObj, isString as isStr } from "../../types/
 
 /**
  * Caches the dictionary in CC3's data folder, per InDesign major version. Panel
- * load asks only for the class list. Generating blocks the panel and refuses console commands
- * (CC3-D22), so it happens only when there is no usable cache or when the user asks. A cache from
- * another InDesign or DOM is still served, marked `stale`, and the user picks when to regenerate
- * (CC3-T76).
+ * load asks only for the class list. Generating blocks the panel and refuses console commands,
+ * so it happens only when there is no usable cache or when the user asks. A cache from
+ * another InDesign or DOM is still served, marked `stale`, and the user picks when to regenerate.
  */
 
 export const DICTIONARY_FILE = "dictionary.json";
@@ -27,7 +26,7 @@ export interface DictionaryMeta {
   format: typeof DICTIONARY_FORMAT;
   appVersion: string;
   classListHash: string;
-  /** Absent from a meta written before CC3-T76. */
+  /** Absent from a meta an older version wrote. */
   domName?: string;
   domTime?: string;
   /** The dictionary file's length in characters, to detect a truncated file. */
@@ -194,7 +193,7 @@ export function createDictionaryStore(deps: DictionaryDeps): DictionaryStore {
   };
 
   /**
-   * A meta from before CC3-T76 that matches everything else is given this DOM's name and time, so the
+   * An older version's meta that matches everything else is given this DOM's name and time, so the
    * user is not asked to update a dictionary that did not change.
    */
   function usableCache(list: RawList, hash: string): DictionaryMeta | null {

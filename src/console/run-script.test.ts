@@ -151,8 +151,7 @@ describe.each([
     },
   );
 
-  // doScript damages an emoji, a lone surrogate and a NUL in an argument, but not in the undo name
-  // (CC3-F35).
+  // doScript damages an emoji, a lone surrogate and a NUL in an argument, but not in the undo name.
   it("sends every string argument encoded, and doScript's undo name as it is", async () => {
     const E = String.fromCodePoint(0x1f600);
     await runScript({ init: `var e = "${E}";`, code: `"%${E}\0"` }, engine, {

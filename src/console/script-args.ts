@@ -3,7 +3,7 @@ const UNSAFE = /[^\t\n\r\x20-\x24\x26-\x7e]/g;
 const hex = (n: number, width: number) => n.toString(16).toUpperCase().padStart(width, "0");
 
 /**
- * doScript damages an argument that holds an emoji, a lone surrogate or a NUL (CC3-F35), so every
+ * doScript damages an argument that holds an emoji, a lone surrogate or a NUL, so every
  * string is sent as plain ASCII in `escape`'s format. The engines decode it with `unescape`:
  * ExtendScript's `decodeURIComponent` gives wrong characters.
  */
@@ -15,7 +15,7 @@ export function encodeArg(s: string): string {
 }
 
 /**
- * Part of both engine scripts, so ES3 (CC3-R08). `un` is the `unescape` to use: in the persistent
+ * Part of both engine scripts, so ES3. `un` is the `unescape` to use: in the persistent
  * ExtendScript engine user code can overwrite the global one, so that engine passes the native one
  * it kept on its first run.
  *
@@ -39,7 +39,7 @@ export const ARG_DAMAGED =
 
 /**
  * At most `max` code points of `s`, ending in "…" when cut. Never cuts an emoji in half: in an
- * undo name the half would show as U+FFFD (CC3-F35).
+ * undo name the half would show as U+FFFD.
  */
 export function truncateCodePoints(s: string, max: number): string {
   const cps = Array.from(s);

@@ -13,7 +13,7 @@ import {
 } from "./client";
 import { CONSENT_VERSION } from "./texts";
 
-/** Each rule of KTM-D02 to KTM-D05 and KTM-D12 is a test, with its negative. */
+/** Each rule of the client is a test, with its negative. */
 
 const PLUGIN = "COMMAND_CONSOLE_III";
 const CONFIG: TelemetryConfig = {
@@ -325,7 +325,7 @@ describe("the queue", () => {
   });
 });
 
-describe("other Krommatine plugins declare themselves (Vlad, 2026-10-15)", () => {
+describe("other Krommatine plugins declare themselves", () => {
   const declare = (plugin: string, seen: string, name = `${plugin}.json`) =>
     files.set(`installed/${name}`, JSON.stringify({ plugin, seen }));
 
@@ -571,7 +571,7 @@ describe("toVersions", () => {
   });
 });
 
-describe("robustness [CC3-T95 review]", () => {
+describe("robustness", () => {
   it("an unreadable state file is never replaced: the choice and a waiting erase survive", async () => {
     const t = make();
     await t.answer({ share: true, fields: ["features"] });

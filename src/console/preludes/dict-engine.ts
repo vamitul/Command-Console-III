@@ -2,8 +2,8 @@ import { ARG_DAMAGED } from "../script-args";
 import { ENGINE_HEAD } from "./engine-head";
 
 /**
- * Reads the scripting dictionary through `toXML()`, which carries more than reflection does
- * (CC3-F60). Args: [0] the bridge-file path, [1] the mode, [2] the class names, one per
+ * Reads the scripting dictionary through `toXML()`, which carries more than reflection does.
+ * Args: [0] the bridge-file path, [1] the mode, [2] the class names, one per
  * line. Modes:
  *
  * - `list`: the class list, the table of contents, and the dictionary's name and time, by which the
@@ -11,8 +11,8 @@ import { ENGINE_HEAD } from "./engine-head";
  * - `classes`: a `RawClass` (types/dictionary.ts) per named class, or `{ n, err }` for one that
  *   cannot be read.
  *
- * Runs in the main engine, because a persistent one gets slower with every full extraction
- * (G-F185). Other scripts may have patched its prototypes, so read own properties only.
+ * Runs in the main engine, because a persistent one gets slower with every full extraction.
+ * Other scripts may have patched its prototypes, so read own properties only.
  */
 export const DICT_ENGINE = String.raw`(function (a) {
 ${ENGINE_HEAD}

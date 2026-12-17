@@ -2,8 +2,7 @@ import type { AgentContext } from "../../../types/messages";
 
 /**
  * A script's own selection raises the same event as the user's, so events while a run or
- * host call is going, and for SETTLE_MS after one ends, are taken as its own and never end the wait
- * (CC3-T101).
+ * host call is going, and for SETTLE_MS after one ends, are taken as its own and never end the wait.
  */
 
 export const SETTLE_MS = 750;

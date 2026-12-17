@@ -9,8 +9,8 @@ import {
 } from "../../types/agent-link";
 
 /**
- * The pairing file, `<versionFolder>/agents/<helperId>.json`, tells the panel where to link
- * (CC3-T97). The host never deletes one. When a helper is killed, the panel ignores its
+ * The pairing file, `<versionFolder>/agents/<helperId>.json`, tells the panel where to link.
+ * The host never deletes one. When a helper is killed, the panel ignores its
  * file once the heartbeat is stale, and the next helper's sweep removes it.
  */
 

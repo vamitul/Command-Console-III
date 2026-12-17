@@ -30,8 +30,7 @@ const usageLink = linkVia((link) => bridge.sendToClient("TELEMETRY_OPEN", { link
 
 export default function App() {
   const [view, setView] = useState<View>("console");
-  // The Inspector mounts at its first visit, because its model of the dictionary is costly
-  // (CC3-T67).
+  // The Inspector mounts at its first visit, because its model of the dictionary is costly.
   const [inspectorOpened, setInspectorOpened] = useState(false);
   useEffect(() => {
     if (view === "inspector") setInspectorOpened(true);
@@ -42,8 +41,7 @@ export default function App() {
   const [inspectorSettings, setInspectorSettings] = useState<InspectorSettings>(
     DEFAULT_INSPECTOR_SETTINGS,
   );
-  // Must come before the effect that sends PANEL_READY, so that its receivers are listening
-  // (CC3-T66).
+  // Must come before the effect that sends PANEL_READY, so that its receivers are listening.
   const dictionary = useDictionary();
   // A ref, so that a dictionary status does not render the console again.
   const dictionaryRef = useRef(dictionary);
@@ -123,8 +121,7 @@ export default function App() {
       guarded("SELECTION_CHANGED", (label: unknown) => {
         const checked = typeof label === "string" ? label : null;
         setSelection(checked);
-        // An agent's wait_for_selection needs every event, even when the label is the same
-        // (CC3-T101).
+        // An agent's wait_for_selection needs every event, even when the label is the same.
         notifySelection(checked);
       }),
     );
@@ -220,8 +217,8 @@ export default function App() {
 }
 
 /**
- * Both views stay mounted, so a switch keeps the console's output and the Inspector's place
- * (CC3-T67). The hidden one is `invisible`, because display:none loses its scroll position.
+ * Both views stay mounted, so a switch keeps the console's output and the Inspector's place.
+ * The hidden one is `invisible`, because display:none loses its scroll position.
  */
 function shown(on: boolean) {
   return {

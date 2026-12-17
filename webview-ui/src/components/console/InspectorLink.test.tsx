@@ -280,7 +280,7 @@ describe("the hover card", () => {
   });
 });
 
-describe("the hover card, Vlad's refinements", () => {
+describe("the hover card", () => {
   beforeEach(() => vi.useFakeTimers());
   afterEach(() => vi.useRealTimers());
   const card = () => document.querySelector<HTMLElement>('[data-part="hover-card"]');
@@ -411,7 +411,7 @@ describe("the hover card, review r-muzqkwfc", () => {
     expect(cards()[0]).toHaveAttribute("aria-label", "Application");
   });
 
-  it("a link in a row's header takes no tab stop (Vlad, 2026-11-26); focused by a click, Enter and Space open the page, not the row", () => {
+  it("a link in a row's header takes no tab stop; focused by a click, Enter and Space open the page, not the row", () => {
     const { open } = show({
       dataType: "REFLECTION",
       response: { name: "Application", members: { help: S("x") } },

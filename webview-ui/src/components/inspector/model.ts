@@ -206,8 +206,7 @@ export function useHistory(start: Location) {
     () => setState((s) => ({ ...s, at: Math.min(s.stack.length - 1, s.at + 1) })),
     [],
   );
-  // Memoised, so the panel's other renders do not render the Inspector or run its effects
-  // (CC3-T173).
+  // Memoised, so the panel's other renders do not render the Inspector or run its effects.
   return useMemo(
     () => ({
       loc: state.stack[state.at],

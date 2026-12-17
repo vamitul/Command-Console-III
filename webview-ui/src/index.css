@@ -2,8 +2,7 @@
 
 /*
  * One family per ConsoleFont id, because `consoleFontStyle` puts the id into --font-mono. Fira Code
- * has no italic, so the browser slants it. Sources and licences: webview-ui/fonts/<id>/README.md
- * (CC3-T71).
+ * has no italic, so the browser slants it. Sources and licences: webview-ui/fonts/<id>/README.md.
  */
 @font-face {
   font-family: source-code-pro;
@@ -77,8 +76,7 @@
 }
 
 /*
- * The palette comes from InDesign's own four UI themes
- * (.claude/skills/uxp-plugin/references/theme-sync.md).
+ * The palette comes from InDesign's own four UI themes.
  */
 @theme {
   --color-panel-background-50: #e8e8e8;

@@ -1,6 +1,6 @@
 /**
- * The protocol between the MCP helper and the panel's webview, over a WebSocket on 127.0.0.1
- * (CC3-D31). The link lives in the webview, never in the host.
+ * The protocol between the MCP helper and the panel's webview, over a WebSocket on 127.0.0.1.
+ * The link lives in the webview, never in the host.
  *
  * Import nothing here: the helper's build inlines this file. The checks return null or false for
  * malformed input and never throw.
@@ -118,8 +118,7 @@ export interface RunScriptArgs {
 }
 
 /**
- * The code gets the copy as `sandboxDocument`. It is opened without a window and closed unsaved
- * (CC3-T102).
+ * The code gets the copy as `sandboxDocument`. It is opened without a window and closed unsaved.
  */
 export interface SandboxArgs {
   /** Where the copy is saved: an `.indd` the helper chooses and removes. */

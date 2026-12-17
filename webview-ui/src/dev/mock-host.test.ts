@@ -49,7 +49,7 @@ describe("mock host (driven through the real client bridge)", () => {
     expect(engines.has("extendscript")).toBe(true);
     const json = JSON.stringify(state.entries);
     const kinds = ["ENUM", "NATIVE", "COLLECTION", "ERROR", "NTD", "ARRAY", "OBJECT"];
-    // CC3-T49's kinds: each one's colour is tuned in the harness.
+    // The value kinds: each one's colour is tuned in the harness.
     kinds.push("MAP", "SET", "PROMISE", "FILE", "FOLDER", "XML", "UNITVALUE", "REFLINFO");
     kinds.push("BIGINT", "SYMBOL", "INSTANCE", "REFLECTION");
     for (const kind of kinds) {

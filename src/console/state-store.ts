@@ -20,21 +20,21 @@ import SAMPLE_INIT_IDJS from "../../samples/init.idjs?raw";
 
 /**
  * The console's files, in CC3's data folder: `settings.json`, an init script per engine
- * (CC3-T190) and the history, `console.jsonl`.
+ * and the history, `console.jsonl`.
  *
  * The history is a log, so that saving a command is one short append. Each line is one
  * JSON record: `{"e": entry}`, `{"h": input}`, `{"r": result}` (joins its entry by requestId) or
  * `{"compacted": n}`, which ends a full rewrite. A log without that mark is not whole.
  */
 
-/** The state file from before CC3-T70: read when the newer files are missing, never changed. */
+/** The state file of older versions: read when the newer files are missing, never changed. */
 const LEGACY_URL = "plugin-data:/console-state.json";
 /** UXP's own folder, which always exists: used when the data folder cannot be found. */
 export const FALLBACK_FOLDER = "plugin-data:";
 const FILE_NAMES = {
   log: "console.jsonl",
   logCopy: "console.jsonl.tmp",
-  /** The history from before CC3-T184: moved into the log, then deleted. */
+  /** The history of older versions: moved into the log, then deleted. */
   console: "console.json",
   settings: "settings.json",
   initExtendscript: "init.jsx",
@@ -415,8 +415,7 @@ export function createStateStore(io: StateIO, initIO: () => StateIO = () => io):
   const maxHistory = () => state.settings.maxHistory;
 
   /**
-   * In this order a crash at any point leaves the log or its copy whole: UXP has no sync rename
-   * (CC3-F139).
+   * In this order a crash at any point leaves the log or its copy whole: UXP has no sync rename.
    */
   const compact = () => {
     const lines = state.entries.map((e) => JSON.stringify({ e }));

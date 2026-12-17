@@ -97,7 +97,7 @@ describe("capEntriesOldestFirst (client-side history-scale cap)", () => {
   });
 });
 
-describe("updateEntryFromTail (CC3-A06 — avoid an O(n) .map() per streamed log line)", () => {
+describe("updateEntryFromTail (avoid an O(n) .map() per streamed log line)", () => {
   it("updates the matching entry, searching from the END", () => {
     const entries = [entry("extendscript", "a"), entry("uxp", "b"), entry("extendscript", "c")];
     const result = updateEntryFromTail(entries, "b", (e) => ({ ...e, input: "updated" }));

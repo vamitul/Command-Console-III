@@ -625,8 +625,7 @@ export function installMockHost(options: MockHostOptions = {}): void {
       });
       return;
     }
-    // As in src/main.ts, a run during the dictionary's generation is refused and not recorded
-    // (CC3-T66).
+    // As in src/main.ts, a run during the dictionary's generation is refused and not recorded.
     if (dictionaryStatus?.state === "generating" || dictionaryStatus?.state === "checking") {
       send("EXEC_RESULT", {
         requestId: req.requestId,

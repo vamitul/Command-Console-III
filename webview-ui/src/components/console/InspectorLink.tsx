@@ -50,8 +50,8 @@ function resolve(links: InspectorLinks | null, to: Location) {
 let shown: { close: () => void } | null = null;
 
 /**
- * Links in the value tree are not tab stops, because a large result would have one per link
- * (CC3-T168). The links in the list of enum candidates are.
+ * Links in the value tree are not tab stops, because a large result would have one per link.
+ * The links in the list of enum candidates are.
  */
 const TabStopContext = createContext(false);
 export const LinkTabStops = TabStopContext.Provider;

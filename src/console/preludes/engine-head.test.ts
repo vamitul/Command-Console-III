@@ -2,8 +2,7 @@ import { describe, expect, it } from "vite-plus/test";
 import { ES_QUOTE } from "./engine-head";
 
 /**
- * V8 proves the output, not ExtendScript's speed: that is test/indesign/serialization.test.ts's
- * (CC3-F136).
+ * V8 proves the output, not ExtendScript's speed: that is test/indesign/serialization.test.ts's.
  */
 
 // eslint-disable-next-line no-implied-eval -- executing the engine source is the point of the test

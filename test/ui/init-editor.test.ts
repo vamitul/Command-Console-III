@@ -1,5 +1,5 @@
-// Load and Save are in test/harness/init-files.test.ts: a real picker is not driven unattended
-// (CC3-F54). Nothing is stored: every case cancels.
+// Load and Save are in test/harness/init-files.test.ts: a real picker is not driven unattended.
+// Nothing is stored: every case cancels.
 import { describe, expect } from "vite-plus/test";
 import { it } from "../support/ui";
 

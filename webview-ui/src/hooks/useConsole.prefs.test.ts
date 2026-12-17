@@ -6,7 +6,7 @@ import type { ConsoleEntry, ConsoleSettings } from "../../../types/messages";
 
 /**
  * A fake host records what the UI sends. SETTINGS_CHANGED (after the dialog's OK) applies a lowered
- * cap to the live lists, with CC3-R14's one trim notice.
+ * cap to the live lists, with the one trim notice.
  */
 
 let sent: Array<{ action: string; payload: unknown }>;

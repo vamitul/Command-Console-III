@@ -119,8 +119,7 @@ export type Access = "readonly" | "readwrite" | "method";
 
 export interface Supplement {
   /**
-   * `types` is a "Can return" or "Can accept" clause; `aside` is a parenthetical, such as a range
-   * (CC3-T73).
+   * `types` is a "Can return" or "Can accept" clause; `aside` is a parenthetical, such as a range.
    */
   kind: "note" | "types" | "grammar" | "original" | "aside" | "optional";
   label?: string;

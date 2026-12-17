@@ -301,8 +301,8 @@ export function isIncomplete(env: unknown, depth = 0): boolean {
 }
 
 /**
- * The path of an ExtendScript File or Folder, or of a UXP file entry whose `nativePath` was sent
- * (CC3-F48). Without one, the menu offers no path items.
+ * The path of an ExtendScript File or Folder, or of a UXP file entry whose `nativePath` was sent.
+ * Without one, the menu offers no path items.
  */
 export function nativePathOf(env: Envelope): string | undefined {
   if (!isEnvelopeNode(env)) return undefined;

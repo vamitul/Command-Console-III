@@ -3,8 +3,8 @@ import { ARG_DECODE_FN } from "../script-args";
 /**
  * The one string quote, as text that the engine scripts splice in. It escapes everything outside
  * printable ASCII, because ExtendScript's UTF-8 File drops a whole line that holds a lone surrogate
- * or a code point from U+40000 up (CC3-F37). It works by 512-character slices: one replace over a
- * long string can take minutes (CC3-F136).
+ * or a code point from U+40000 up. It works by 512-character slices: one replace over a
+ * long string can take minutes.
  */
 export const ES_QUOTE = String.raw`var quoteEsc = { "\b": "\\b", "\t": "\\t", "\n": "\\n", "\f": "\\f", "\r": "\\r", '"': '\\"', "\\": "\\\\" };
   var quoteRx = /[\x00-\x1f"\\\x7f-\uffff]/g;
@@ -18,11 +18,11 @@ export const ES_QUOTE = String.raw`var quoteEsc = { "\b": "\\b", "\t": "\\t", "\
   }`;
 
 /**
- * The helpers each data engine starts with, as text, so that every script stays constant (CC3-R06)
- * and adds no globals (CC3-T162). They expect the script's arguments as `a`, encoded
+ * The helpers each data engine starts with, as text, so that every script stays constant
+ * and adds no globals. They expect the script's arguments as `a`, encoded
  * (script-args.ts), with the bridge-file path first.
  *
- * `run()` turns a throw into the one failing done line (CC3-R07). Otherwise the work must send the
+ * `run()` turns a throw into the one failing done line. Otherwise the work must send the
  * done line itself, or call `fail()`.
  */
 export const ENGINE_HEAD = String.raw`  ${ES_QUOTE}
@@ -85,7 +85,7 @@ export const ENGINE_HEAD = String.raw`  ${ES_QUOTE}
   }
 
   // The object a specifier names, or UNRESOLVED once fail() has said why. resolve() throws for an
-  // object that is gone (CC3-F95); the gone argument says what may have happened to it.
+  // object that is gone; the gone argument says what may have happened to it.
   var UNRESOLVED = {};
   function find(spec, gone) {
     var why;
@@ -114,7 +114,7 @@ export const ENGINE_HEAD = String.raw`  ${ES_QUOTE}
   function run(failed, work) {
     var path = decode(a[0]);
     // No file is opened without a good path: a damaged one would make a stray file, and new File("")
-    // a temp file (CC3-F142). The host reports the missing done line.
+    // a temp file. The host reports the missing done line.
     if (path === null || path === "") { return; }
     try {
       bridge = new File(path);

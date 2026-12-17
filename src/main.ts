@@ -552,8 +552,7 @@ function registerReceivers(bridge: HostBridge) {
       }),
     );
 
-    // The panel tests keep their init files in a scratch folder, never in the user's data folder
-    // (CC3-T190).
+    // The panel tests keep their init files in a scratch folder, never in the user's data folder.
     bridge.registerReceiver(
       "PROBE_INIT_FOLDER",
       guarded("PROBE_INIT_FOLDER", (payload: unknown) => {

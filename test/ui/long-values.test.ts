@@ -133,8 +133,7 @@ it("short log parts share one line (negative)", async ({ panel }) => {
   expect(new Set(tops).size).toBe(1);
 });
 
-// A short key must stay on one line: `pages:` split into `page` and `s:` looks like an extra member
-// (CC3-F84).
+// A short key must stay on one line: `pages:` split into `page` and `s:` looks like an extra member.
 const KEY_CASES: [string, string][] = [
   ["a logged { pages: 1 }", "console.log({ pages: 1 })"],
   ["a logged key longer than its value", "console.log({ appliedParagraphStyle: 1 })"],

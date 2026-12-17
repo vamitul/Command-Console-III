@@ -208,7 +208,7 @@ describe("resolveEnum", () => {
   });
 
   it("prior within what the property allows: a narrowed pool comes first, the others last", () => {
-    // kinsokuSet allows KinsokuSet and NothingEnum, both have NOTHING (CC3-F69's 12 cases).
+    // kinsokuSet allows KinsokuSet and NothingEnum, both have NOTHING.
     const text = "ArrowHead.NOTHING| KinsokuSet.NOTHING| NothingEnum.NOTHING";
     expect(
       resolveEnum(text, { owners: ["FindTextPreference"], prop: "kinsokuSet" }, CLASSES),

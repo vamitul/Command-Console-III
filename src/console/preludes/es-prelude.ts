@@ -3,29 +3,28 @@ import { ES_POLYFILLS_FN } from "./es-polyfills";
 import { ES_QUOTE } from "./engine-head";
 
 /**
- * Bump it with every change to ES_ENGINE: an engine built by another version is rebuilt (CC3-T163).
+ * Bump it with every change to ES_ENGINE: an engine built by another version is rebuilt.
  * A unit test pins it to the script's hash.
  */
 export const ES_ENGINE_VERSION = 3;
 
 /**
- * The ExtendScript console engine. Args (CC3-R06), strings encoded (script-args.ts): [0] the
+ * The ExtendScript console engine. Args, strings encoded (script-args.ts): [0] the
  * bridge-file path, [1] the init script, [2] the code, [3] the reset flag, [4] the undo name (not
- * read: doScript groups an ExtendScript command itself), [5] the nesting depth (CC3-T05), [6] the
- * last line of Babel's helpers in the code (CC3-T26), [7] the sandbox copy's id (CC3-T102).
+ * read: doScript groups an ExtendScript command itself), [5] the nesting depth, [6] the
+ * last line of Babel's helpers in the code, [7] the sandbox copy's id.
  *
  * It has its own persistent engine, which keeps it out of InDesign's main one. Between commands
  * `$.global` holds the serializer (`__CC3`) and the user's session memory (`$M`). The reset flag
  * clears both, but leaves the polyfills.
  *
  * The init script and the code are `eval`ed in one function, so the code sees the init's `var`s.
- * Every run that has a bridge file ends in exactly one done line, or the host would wait for ever
- * (CC3-R07).
+ * Every run that has a bridge file ends in exactly one done line, or the host would wait for ever.
  */
 export const ES_ENGINE = `//@targetengine 'command-console-iii'
 
 // What the installer added on the engine's first run, before any user code, so that
-// the serializer can mark it (CC3-D19). Like the patches, it outlives :reset (CC3-F07).
+// the serializer can mark it. Like the patches, it outlives :reset.
 var __cc3Added = ${ES_POLYFILLS_FN}({
   Array: Array, String: String, Object: Object, Function: Function,
   Date: Date, Number: Number, Math: Math, global: $.global
@@ -34,8 +33,8 @@ if (!($.global.__cc3Polyfills instanceof Array)) {
   $.global.__cc3Polyfills = __cc3Added instanceof Array ? __cc3Added : [];
 }
 
-// The native unescape, kept on the first run, before a command can overwrite it
-// (CC3-T32). Every later command's arguments are decoded with it.
+// The native unescape, kept on the first run, before a command can overwrite it.
+// Every later command's arguments are decoded with it.
 if (typeof $.global.__cc3Unescape !== "function" && typeof unescape === "function") {
   $.global.__cc3Unescape = unescape;
 }
@@ -45,8 +44,8 @@ if (arguments[3] === true || arguments[3] === 'true') {
   $.global.$M = null;
 }
 
-// The engine lives as long as InDesign (CC3-F07), so it may hold the serializer of
-// another version of the plugin (CC3-T163).
+// The engine lives as long as InDesign, so it may hold the serializer of
+// another version of the plugin.
 if (!$.global.__CC3 || $.global.__CC3.version !== ${ES_ENGINE_VERSION}) {
   (function () {
     var C = {};
@@ -90,16 +89,16 @@ if (!$.global.__CC3 || $.global.__CC3.version !== ${ES_ENGINE_VERSION}) {
         if (internal.test(ln)) { continue; }
         if (ln.charAt(0) === "[") { continue; } // "[script]" / engine frame
         // This script's own frame: it holds the arguments, the whole command among
-        // them (CC3-F125).
+        // them.
         if (ln.indexOf("anonymous([Array:") === 0) { continue; }
         out.push(ln);
       }
       return out.length ? out.join("\\n") : undefined;
     };
 
-    // An error's line counts from the top of the script that threw (CC3-F26), so it is
+    // An error's line counts from the top of the script that threw, so it is
     // the user's only when the source is this command's code. Babel's helpers are at the
-    // top of that code: a line up to helperEnd may be theirs (CC3-F40).
+    // top of that code: a line up to helperEnd may be theirs.
     C.codeSrc = null;
     C.helperEnd = 0;
     C.userLine = function (e) {
@@ -107,7 +106,7 @@ if (!$.global.__CC3 || $.global.__CC3.version !== ${ES_ENGINE_VERSION}) {
       return typeof e.line === "number" && e.line > 0 && e.line > C.helperEnd ? e.line : undefined;
     };
 
-    // Only primitives become text: an object's own toString may throw (CC3-F30).
+    // Only primitives become text: an object's own toString may throw.
     C.text = function (v) {
       var t = typeof v;
       if (t === "string") { return v; }
@@ -129,8 +128,8 @@ if (!$.global.__CC3 || $.global.__CC3.version !== ${ES_ENGINE_VERSION}) {
       };
     };
 
-    // Log lines go out in batches, because opening the file for each one is slow
-    // (CC3-F134). The host cannot read them sooner: doScript blocks it.
+    // Log lines go out in batches, because opening the file for each one is slow.
+    // The host cannot read them sooner: doScript blocks it.
     C.pending = [];
     C.pendingSize = 0;
     C.flush = function () {
@@ -171,7 +170,7 @@ if (!$.global.__CC3 || $.global.__CC3.version !== ${ES_ENGINE_VERSION}) {
           properties = classdef.elements.property;
           for (i = 0, cnt = properties.length(); i < cnt; i++) {
             // Never child(i): a one-item XMLList stands for its item, so child(0) would be
-            // the item's first child (CC3-F73).
+            // the item's first child.
             property = properties[i];
             key = String(property["@name"]);
             val = Number(property.datatype.value);
@@ -203,7 +202,7 @@ if (!$.global.__CC3 || $.global.__CC3.version !== ${ES_ENGINE_VERSION}) {
       return null;
     };
 
-    // One level down, under the depth guard (CC3-T05).
+    // One level down, under the depth guard.
     C.nest = function (build) {
       var ret;
       C.nested++;
@@ -215,14 +214,14 @@ if (!$.global.__CC3 || $.global.__CC3.version !== ${ES_ENGINE_VERSION}) {
       return ret;
     };
 
-    // NaN and the infinities go by name: C.stringify would make them null (CC3-F45).
+    // NaN and the infinities go by name: C.stringify would make them null.
     C.number = function (n) {
       if (n !== n) { return { dataType: "NUMBER", response: "NaN" }; }
       if (!isFinite(n)) { return { dataType: "NUMBER", response: n > 0 ? "Infinity" : "-Infinity" }; }
       return { dataType: "NUMBER", response: n };
     };
 
-    // Never throws, though a value's own toString may (CC3-F30).
+    // Never throws, though a value's own toString may.
     C.textOf = function (v) {
       try {
         return String(v);
@@ -309,7 +308,7 @@ if (!$.global.__CC3 || $.global.__CC3.version !== ${ES_ENGINE_VERSION}) {
       return path ? { dataType: dataType, response: path } : C.instance(r, cls);
     };
 
-    // Reflection (CC3-F46). A member that is absent, null or "" is left out.
+    // Reflection. A member that is absent, null or "" is left out.
     C.member = function (out, obj, key) {
       var got = C.read(obj, key);
       if (got.e) { out[key] = got.e; return; }
@@ -317,7 +316,7 @@ if (!$.global.__CC3 || $.global.__CC3.version !== ${ES_ENGINE_VERSION}) {
       out[key] = C.parseResponse(got.v);
     };
     // withArgs is for a method in a class's own list: an argument has arguments too,
-    // without end (CC3-F46).
+    // without end.
     C.infoList = function (out, obj, key, withArgs) {
       var got = C.read(obj, key), items = [], i;
       if (got.e) { out[key] = got.e; return; }
@@ -351,7 +350,7 @@ if (!$.global.__CC3 || $.global.__CC3.version !== ${ES_ENGINE_VERSION}) {
     C.REFLECTION_TEXT = ["description", "help", "sampleCode", "sampleFile"];
     C.REFLECTION_LISTS = ["properties", "methods", "staticProperties", "staticMethods"];
     // The whole reflection counts as one level under the depth guard: its own depth is
-    // fixed (CC3-F46).
+    // fixed.
     C.reflection = function (r) {
       return C.nest(function () {
         var members = {}, i;
@@ -384,7 +383,7 @@ if (!$.global.__CC3 || $.global.__CC3.version !== ${ES_ENGINE_VERSION}) {
       if (r === undefined) { return { dataType: "UNDEFINED", response: "undefined" }; }
       if (r === null) { return { dataType: "NULL", response: "null" }; }
       try {
-        // An E4X value's .constructor is a child query, not a function (CC3-F45).
+        // An E4X value's .constructor is a child query, not a function.
         if (typeof r === "xml") { return { dataType: "XML", response: C.textOf(r.toXMLString()) }; }
         switch (r.constructor.name) {
         case "String": return { dataType: "STRING", response: String(r) };
@@ -467,13 +466,13 @@ if (!$.global.$M) { $.global.$M = {}; }
 
 $.global.__cc3Exec = function (__bridgePath, __initSrc, __codeSrc, __maxDepth, __helperEndLine, __argError, __sandboxId) {
   var __cc3 = $.global.__CC3;
-  // Set on every call, because __CC3 outlives it (CC3-F07). Anything but a whole number
+  // Set on every call, because __CC3 outlives it. Anything but a whole number
   // from 1 to 20 is the default.
   var __depth = (typeof __maxDepth === "number" || typeof __maxDepth === "string") &&
     __maxDepth !== "" ? Number(__maxDepth) : NaN;
   __cc3.maxLevel = (__depth >= 1 && __depth <= 20 && Math.floor(__depth) === __depth) ? __depth : 4;
   __cc3.nested = 0;
-  // Anything but a line number of the code means no helpers (CC3-T26).
+  // Anything but a line number of the code means no helpers.
   var __helperEnd = (typeof __helperEndLine === "number" || typeof __helperEndLine === "string") &&
     __helperEndLine !== "" ? Number(__helperEndLine) : NaN;
   __cc3.helperEnd = (typeof __codeSrc === "string" && isFinite(__helperEnd) && __helperEnd >= 1 &&
@@ -486,7 +485,7 @@ $.global.__cc3Exec = function (__bridgePath, __initSrc, __codeSrc, __maxDepth, _
   __cc3.bridge = new File(__bridgePath);
   __cc3.bridge.encoding = 'UTF-8';
   __cc3.bridge.lineFeed = 'Unix';
-  // An argument that did not decode (null): the command does not run (CC3-T32).
+  // An argument that did not decode (null): the command does not run.
   if (__argError || __initSrc === null || __codeSrc === null) {
     __cc3.send(__cc3.stringify({
       t: "done", ok: false,
@@ -495,7 +494,7 @@ $.global.__cc3Exec = function (__bridgePath, __initSrc, __codeSrc, __maxDepth, _
     return;
   }
 
-  // The sandbox copy (CC3-T102) is never the active document (CC3-F104), so the code
+  // The sandbox copy is never the active document, so the code
   // gets it by name.
   var __sid = (typeof __sandboxId === "number" || typeof __sandboxId === "string") &&
     __sandboxId !== "" ? Number(__sandboxId) : 0;
@@ -567,7 +566,7 @@ $.global.__cc3Exec = function (__bridgePath, __initSrc, __codeSrc, __maxDepth, _
   decode = ${ARG_DECODE_FN}(un);
   path = decode(a[0]);
   // No file is opened without a good path: a damaged one would make a stray file, and
-  // new File("") a temp file (CC3-F142). The host reports the missing done line.
+  // new File("") a temp file. The host reports the missing done line.
   if (path === null || path === "") { return; }
   $.global.__cc3Exec(path, decode(a[1]), decode(a[2]), a[5], a[6], undefined, a[7]);
 })(arguments);
