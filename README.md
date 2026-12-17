@@ -15,7 +15,7 @@ It rewrites Command Console II as a UXP plugin. Requires **InDesign 2025 or late
 
 ## Use it
 
-Get it from [Adobe Exchange](https://exchange.adobe.com/apps/cc/UXP/9b51f949/); its page on [krommatine.eu](https://www.krommatine.eu/plugins/command-console-iii/) shows what it does. Then read the [user guide](docs/guide/README.md): the Console, the two engines, results and copying, the Inspector, Preferences, AI agents, limitations, troubleshooting and privacy. [`CHANGELOG.md`](CHANGELOG.md) lists what changed in each version.
+Get it from [Adobe Exchange](https://exchange.adobe.com/apps/cc/9b51f949/command-console-iii); its page on [krommatine.eu](https://www.krommatine.eu/plugins/command-console-iii/) shows what it does. Then read the [user guide](docs/guide/README.md): the Console, the two engines, results and copying, the Inspector, Preferences, AI agents, limitations, troubleshooting and privacy. [`CHANGELOG.md`](CHANGELOG.md) lists what changed in each version.
 
 ## Build it
 
