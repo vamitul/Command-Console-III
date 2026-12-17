@@ -1,22 +1,15 @@
 ## What and why
 
-<!-- The change, and the open item or issue it answers (O##, #n). -->
+<!-- The change, and the issue it answers (#n). -->
 
-## Tests (R27: nothing merges without them)
+## Tests
 
 - [ ] Every behaviour this changes has a test that fails without the change.
-- [ ] Negative cases too: bad input, an absent document, error paths, boundary values.
-- [ ] A defect found and not fixed here is an `it.fails("… [O##]")` with its open node — never a
-      skipped, deleted or weakened test.
-- [ ] Tests listed below, by file and name.
+- [ ] Negative cases too: bad input, no open document, error paths, boundary values.
+- [ ] A defect found and not fixed here is an `it.fails(…)` naming its issue, never a skipped, deleted or weakened test.
 
 ## Verification
 
-- [ ] `pnpm gate` — paste the summary lines.
-- [ ] `pnpm test:indesign` — if engine-side (R10): numbers.
-- [ ] `pnpm test:panel` — if it changes what the real panel shows or does: numbers.
-- [ ] What is left for the manual pass (`CC3-G06`), if anything.
-
-## Knowledge
-
-- [ ] The brain entries this makes true are edited in place (brain commits, not in this PR); the project STATE updated with `state`; `pnpm brain` clean.
+- [ ] `pnpm exec vp check` and `pnpm test`: paste the summary lines.
+- [ ] Tried in InDesign, if it changes what the panel shows or does: which version, and what you checked.
+- [ ] The user guide and `CHANGELOG.md` are updated, if a user would notice the change.

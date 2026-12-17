@@ -33,9 +33,9 @@ describe("the published helper package", () => {
     }
   });
 
-  it("names no other licence in the helper's README or the release notes", () => {
+  it("names no other licence in the helper's README, the changelog or the README", () => {
     const root = path.resolve(import.meta.dirname, "../..");
-    for (const file of ["mcp/README.md", "docs/RELEASE.md", "README.md"])
+    for (const file of ["mcp/README.md", "CHANGELOG.md", "README.md"])
       expect(fs.readFileSync(path.join(root, file), "utf8")).not.toMatch(/[^A-Za-z]ISC[^A-Za-z]/);
   });
 
