@@ -44,7 +44,10 @@ export const NOTICE_TEXT: Record<number, string> = {
   2: "Krommatine had a security incident involving contact details.",
 };
 
-/** The page sends only a link's name, and the host opens the URL from here. */
+/**
+ * The page sends only a link's name, and the host opens the URL from here. Krommatine's pages, about
+ * Krommatine's endpoint: a build sending usage data elsewhere links its own.
+ */
 export const LINK_URL: Record<TelemetryLink, string> = {
   privacy: "https://www.krommatine.eu/privacy",
   notice: "https://www.krommatine.eu/notice",

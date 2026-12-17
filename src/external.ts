@@ -1,5 +1,6 @@
 import { shell } from "uxp";
 
+// Krommatine's site, like the name, the icon and the signature: a fork you distribute replaces them.
 export const WEBSITE_URL = "https://www.krommatine.eu/";
 
 export const DOCS_URL = "https://www.krommatine.eu/plugins/command-console-iii/";
