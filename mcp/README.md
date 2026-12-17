@@ -5,7 +5,7 @@ Lets AI agents run code in Adobe InDesign through the
 
 ## Set up
 
-Needs Node 20 or later, InDesign 2026 or later with Command Console III, on Windows or macOS.
+Needs Node 20 or later, InDesign 2025 or later with Command Console III, on Windows or macOS.
 
 1. Add the server to your agent's client. Claude Code:
 
