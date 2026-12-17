@@ -142,6 +142,7 @@ export default defineConfig(async ({ command }: ConfigEnv): Promise<UserConfig> 
           globalSetup: ["test/support/harness-setup.ts"],
           // With one worker per core, tests time out on a loaded machine.
           maxWorkers: 4,
+          sequence: { groupOrder: 1 },
           testTimeout: 30000,
         },
       },
