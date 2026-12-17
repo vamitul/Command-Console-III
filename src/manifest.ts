@@ -1,5 +1,4 @@
 import pack from "../package.json";
-import { BETA_PLUGIN_ID, BETA_PLUGIN_NAME } from "./beta";
 
 /**
  * A TS object, so it can take `pack.version` and the build's settings. vite.config.ts emits it as
@@ -112,23 +111,6 @@ export function localWebview<M extends { requiredPermissions: { webview: object 
         domains: [],
       },
     },
-  };
-}
-
-/**
- * The beta has its own plugin id, so UXP keeps it apart from the dev copy and usage data counts it
- * separately. The panel's entrypoint id can stay the same: it is scoped to its plugin.
- */
-export function asBeta<
-  M extends { id: string; name: string; entrypoints: { type: string; label: object }[] },
->(m: M): M {
-  return {
-    ...m,
-    id: BETA_PLUGIN_ID,
-    name: BETA_PLUGIN_NAME,
-    entrypoints: m.entrypoints.map((e) =>
-      e.type === "panel" ? { ...e, label: { default: BETA_PLUGIN_NAME } } : e,
-    ),
   };
 }
 

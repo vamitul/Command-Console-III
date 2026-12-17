@@ -6,7 +6,7 @@ import type { Panel } from "../support/panel";
 
 const LONG = "a".repeat(300);
 const PATH =
-  "C:/Users/vladv/AppData/Local/Temp/Adobe/UXP/PluginsStorage/IDSN/21/Developer/" +
+  "C:/Users/me/AppData/Local/Temp/Adobe/UXP/PluginsStorage/IDSN/21/Developer/" +
   "COMMAND_CONSOLE_III/PluginData/cc3-bridge.txt";
 const KEY = "k".repeat(200);
 

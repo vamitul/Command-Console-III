@@ -78,8 +78,7 @@ async function meta(panel: Panel, command: string) {
 it(":help adds a system entry listing the meta-commands and keys", async ({ panel }) => {
   const { id, text } = await meta(panel, ":help");
   expect(id).toMatch(/^sys-/);
-  // The version comes first, after the echoed input. Neither the harness nor a dev panel is the
-  // beta package, so nothing follows the number.
+  // The version comes first, after the echoed input, and nothing follows the number.
   const build = /^Command Console III \d+\.\d+\.\d+$/m.exec(text);
   expect(build).not.toBeNull();
   expect(build!.index).toBeLessThan(text.indexOf("Metacommands:"));

@@ -287,17 +287,17 @@ describe("copy: file paths", () => {
   });
 
   it("escaped: a quoted JS string literal", () => {
-    expect(escapedPath("C:\\Users\\vlad\\a b.txt")).toBe('"C:\\\\Users\\\\vlad\\\\a b.txt"');
+    expect(escapedPath("C:\\Users\\me\\a b.txt")).toBe('"C:\\\\Users\\\\me\\\\a b.txt"');
     expect(escapedPath('/a/"q"')).toBe('"/a/\\"q\\""');
     expect(escapedPath("/a\u2028b")).toBe('"/a\\u2028b"');
   });
 
   it("ExtendScript: a drive, a UNC share, a macOS path", () => {
-    expect(extendScriptPath("C:\\Users\\vlad\\a b.txt")).toBe("/C/Users/vlad/a b.txt");
+    expect(extendScriptPath("C:\\Users\\me\\a b.txt")).toBe("/C/Users/me/a b.txt");
     expect(extendScriptPath("d:\\x")).toBe("/d/x");
     expect(extendScriptPath("C:\\")).toBe("/C/");
     expect(extendScriptPath("\\\\server\\share\\f.indd")).toBe("//server/share/f.indd");
-    expect(extendScriptPath("/Users/vlad/a b.txt")).toBe("/Users/vlad/a b.txt");
+    expect(extendScriptPath("/Users/me/a b.txt")).toBe("/Users/me/a b.txt");
   });
 });
 

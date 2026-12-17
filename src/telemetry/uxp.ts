@@ -5,7 +5,7 @@ import type { PostReply, TelemetryIO } from "./client";
 export const POST_TIMEOUT_MS = 20_000;
 
 /**
- * Shared by every InDesign version and every Krommatine plugin. It is derived
+ * Shared by every InDesign version. It is derived
  * from the home folder because UXP has no `%APPDATA%`. On any other platform it is null and
  * the client is off.
  */
@@ -13,9 +13,9 @@ export function telemetryFolder(homedir: unknown, platform: unknown): string | n
   if (typeof homedir !== "string" || homedir.trim() === "") return null;
   const home = homedir.replace(/[\\/]+$/, "");
   if (platform === "win32")
-    return [home, "AppData", "Roaming", "Krommatine", "telemetry"].join("\\");
+    return [home, "AppData", "Roaming", "command-console-iii", "telemetry"].join("\\");
   if (platform === "darwin")
-    return [home, "Library", "Application Support", "Krommatine", "telemetry"].join("/");
+    return [home, "Library", "Application Support", "command-console-iii", "telemetry"].join("/");
   return null;
 }
 

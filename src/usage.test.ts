@@ -1,7 +1,6 @@
 import { describe, expect, it, vi } from "vite-plus/test";
 import featureFile from "../telemetry-features.json";
-import { BETA_PLUGIN_ID } from "./beta";
-import manifest, { asBeta, withTelemetry } from "./manifest";
+import manifest, { withTelemetry } from "./manifest";
 import {
   AGENT_RUN_FEATURE,
   getUsage,
@@ -52,82 +51,28 @@ describe("CC3's counts are its feature file's", () => {
   });
 });
 
-describe("the beta package reports as its own plugin", () => {
-  it("a release build that names a plugin id reports under it", () => {
-    expect(
-      usageConfig({
-        endpoint: "https://e",
-        key: "k",
-        beta: true,
-        plugin: "command-console-iii.dev-beta",
-      }),
-    ).toMatchObject({ plugin: "command-console-iii.dev-beta", beta: true });
-  });
-
-  it("the build's plugin id survives releaseTelemetry", () => {
-    vi.stubGlobal("__KTM_TELEMETRY__", {
-      endpoint: "https://e/",
-      key: "k",
-      beta: true,
-      plugin: BETA_PLUGIN_ID,
-    });
+describe("the build's release config", () => {
+  it("reports under the feature file's plugin and sends the open day", () => {
+    vi.stubGlobal("__KTM_TELEMETRY__", { endpoint: "https://e/", key: "k", beta: true });
     try {
       const release = releaseTelemetry()!;
-      expect(release).toEqual({
-        endpoint: "https://e",
-        key: "k",
-        beta: true,
-        plugin: BETA_PLUGIN_ID,
+      expect(release).toEqual({ endpoint: "https://e", key: "k", beta: true });
+      expect(usageConfig(release)).toMatchObject({
+        plugin: featureFile.plugin,
+        openDaySends: OPEN_DAY_SENDS,
       });
-      expect(usageConfig(release).plugin).toBe(BETA_PLUGIN_ID);
+      expect(OPEN_DAY_SENDS).toBeGreaterThan(0);
     } finally {
       vi.unstubAllGlobals();
     }
   });
 
-  it("a build that names no plugin id reports under the feature file's (negative)", () => {
-    vi.stubGlobal("__KTM_TELEMETRY__", {
-      endpoint: "https://e",
-      key: "k",
-      beta: false,
-      plugin: "",
-    });
+  it("a config without a key is no config (negative)", () => {
+    vi.stubGlobal("__KTM_TELEMETRY__", { endpoint: "https://e", key: "", beta: false });
     try {
-      const release = releaseTelemetry()!;
-      expect(release).not.toHaveProperty("plugin");
-      expect(usageConfig(release).plugin).toBe(featureFile.plugin);
+      expect(releaseTelemetry()).toBeNull();
     } finally {
       vi.unstubAllGlobals();
     }
-  });
-
-  it("keeps the release's files and sends the open day", () => {
-    const beta = usageConfig({
-      endpoint: "https://e",
-      key: "k",
-      beta: true,
-      plugin: BETA_PLUGIN_ID,
-    });
-    expect(beta).toMatchObject({ storeAs: featureFile.plugin, openDaySends: OPEN_DAY_SENDS });
-    expect(OPEN_DAY_SENDS).toBeGreaterThan(0);
-  });
-});
-
-describe("the beta manifest", () => {
-  it("has the beta id and name; everything else is the release manifest's", () => {
-    const b = asBeta(manifest);
-    expect(b.id).toBe(BETA_PLUGIN_ID);
-    expect(b.id).toBe("command-console-iii.dev-beta");
-    expect(b.name).toMatch(/Beta/);
-    expect(b.version).toBe(manifest.version);
-    expect(b.requiredPermissions).toEqual(manifest.requiredPermissions);
-    expect(b.entrypoints[0].id).toBe(manifest.entrypoints[0].id);
-    expect(b.entrypoints[0].label.default).toMatch(/Beta/);
-  });
-
-  it("negative: the dev manifest is not changed by it", () => {
-    asBeta(manifest);
-    expect(manifest.id).toBe("command-console-iii.dev");
-    expect(manifest.name).toBe("Command Console III");
   });
 });

@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vite-plus/test";
-import manifest, { asBeta, localWebview, withTelemetry } from "./manifest";
+import manifest, { localWebview, withTelemetry } from "./manifest";
 
 type Icon = { width: number; height: number; path: string; scale: number[]; theme: string[] };
 
@@ -94,8 +94,8 @@ describe("the webview permissions", () => {
     expect(manifest.requiredPermissions.webview.domains).toBe("all");
   });
 
-  it("the beta and release manifests keep the narrowed webview", () => {
-    const release = withTelemetry(asBeta(localWebview(manifest)), "https://collector.example");
+  it("the release manifest keeps the narrowed webview", () => {
+    const release = withTelemetry(localWebview(manifest), "https://collector.example");
     expect(release.requiredPermissions.webview).toMatchObject({
       domains: [],
       enableMessageBridge: "localAndRemote",

@@ -19,12 +19,12 @@ const meta: DictionaryMeta = {
   domTime: "9-7-2026 19:29:54",
   chars: 10,
 };
-const FOLDER = "C:\\Users\\Vlad\\AppData\\Roaming\\Command-Console-III\\IDSN\\Version 21";
+const FOLDER = "C:\\Users\\me\\AppData\\Roaming\\Command-Console-III\\IDSN\\Version 21";
 
 describe("fileUrl", () => {
   it("makes a Windows path a file URL, spaces and other characters encoded", () => {
-    expect(fileUrl("C:\\Users\\Vlad\\AppData\\Version 21\\dictionary.json")).toBe(
-      "file:///C:/Users/Vlad/AppData/Version%2021/dictionary.json",
+    expect(fileUrl("C:\\Users\\me\\AppData\\Version 21\\dictionary.json")).toBe(
+      "file:///C:/Users/me/AppData/Version%2021/dictionary.json",
     );
     expect(fileUrl("C:\\Users\\Zoë #1\\d.json")).toBe("file:///C:/Users/Zo%C3%AB%20%231/d.json");
   });
@@ -36,8 +36,8 @@ describe("fileUrl", () => {
   });
 
   it("makes a macOS path a file URL", () => {
-    expect(fileUrl("/Users/vlad/Library/Application Support/CC3/d.json")).toBe(
-      "file:///Users/vlad/Library/Application%20Support/CC3/d.json",
+    expect(fileUrl("/Users/me/Library/Application Support/CC3/d.json")).toBe(
+      "file:///Users/me/Library/Application%20Support/CC3/d.json",
     );
   });
 });
@@ -47,7 +47,7 @@ describe("statusMessage", () => {
     const s: DictionaryStatus = { state: "ready", meta, classes: 1100, cached: true, stale: true };
     expect(statusMessage(s, FOLDER)).toEqual({
       state: "ready",
-      url: "file:///C:/Users/Vlad/AppData/Roaming/Command-Console-III/IDSN/Version%2021/dictionary.json?h=0abc&t=9-7-2026%2019%3A29%3A54",
+      url: "file:///C:/Users/me/AppData/Roaming/Command-Console-III/IDSN/Version%2021/dictionary.json?h=0abc&t=9-7-2026%2019%3A29%3A54",
       appVersion: "21.6.0.57",
       domName: "20.4",
       domTime: "9-7-2026 19:29:54",

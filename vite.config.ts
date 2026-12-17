@@ -2,13 +2,8 @@ import { defineConfig, loadEnv, UserConfig, lazyPlugins } from "vite-plus";
 import path from "node:path";
 import type { Plugin, ConfigEnv } from "vite-plus";
 import { viteStaticCopy } from "vite-plugin-static-copy";
-import { BETA_PLUGIN_ID } from "./src/beta";
 
-/** Set by `pnpm package:beta`. */
-const isBeta = process.env.CC3_PACKAGE === "beta";
-
-/** The webview build to copy. tools/package-beta.js makes its own. */
-const webviewDist = process.env.CC3_WEBVIEW_DIST ?? "./webview-ui/dist";
+const webviewDist = "./webview-ui/dist";
 
 const env = loadEnv("", process.cwd(), "");
 
@@ -32,9 +27,7 @@ function releaseTelemetry() {
   return {
     endpoint: endpoint.replace(/\/+$/, ""),
     key,
-    // The beta reports as a plugin of its own, so the collector counts it apart.
-    beta: isBeta || r.KTM_TELEMETRY_BETA === "1",
-    ...(isBeta ? { plugin: BETA_PLUGIN_ID } : {}),
+    beta: r.KTM_TELEMETRY_BETA === "1",
   };
 }
 const telemetry = releaseTelemetry();
@@ -80,8 +73,7 @@ const rolldownPluginUxpPrep = async (): Promise<Plugin> => {
       }
 
       const base0 = manifest.default || manifest;
-      const base1 = isDev ? base0 : manifest.localWebview(base0);
-      const base = isBeta ? manifest.asBeta(base1) : base1;
+      const base = isDev ? base0 : manifest.localWebview(base0);
       const manifestData = telemetry ? manifest.withTelemetry(base, telemetry.endpoint) : base;
 
       this.emitFile({

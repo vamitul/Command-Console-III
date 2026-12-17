@@ -382,7 +382,7 @@ export function useConsole({
       }
       if (trimmed === ":help") {
         appendEntryCapped(
-          systemEntry(settings.engine, input, helpText(buildLabel(__CC3_VERSION__, __CC3_BETA__))),
+          systemEntry(settings.engine, input, helpText(buildLabel(__CC3_VERSION__))),
         );
         return;
       }

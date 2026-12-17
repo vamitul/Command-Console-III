@@ -16,29 +16,23 @@ import {
  * Defined by vite.config.ts from `.env.release`, and only in a release build (`pnpm build:release`,
  * KTM-D07). In every other build the client is off: no form, no file, no network.
  */
-declare const __KTM_TELEMETRY__:
-  | { endpoint: string; key: string; beta: boolean; plugin?: string }
-  | undefined;
+declare const __KTM_TELEMETRY__: { endpoint: string; key: string; beta: boolean } | undefined;
 
 export interface ReleaseTelemetry {
   endpoint: string;
   key: string;
   beta: boolean;
-  /** The plugin id to report as, when not the feature file's (the beta package). */
-  plugin?: string;
 }
 
 export function releaseTelemetry(): ReleaseTelemetry | null {
   if (typeof __KTM_TELEMETRY__ === "undefined" || __KTM_TELEMETRY__ === null) return null;
-  const { endpoint, key, beta, plugin } = __KTM_TELEMETRY__;
+  const { endpoint, key, beta } = __KTM_TELEMETRY__;
   if (typeof endpoint !== "string" || endpoint === "" || typeof key !== "string" || key === "")
     return null;
   return {
     endpoint: endpoint.replace(/\/+$/, ""),
     key,
     beta: beta === true,
-    // Without it the beta would report under the release's id.
-    ...(typeof plugin === "string" && plugin !== "" ? { plugin } : {}),
   };
 }
 
@@ -47,7 +41,7 @@ export const OPEN_DAY_SENDS = 3;
 
 export function usageConfig(release: ReleaseTelemetry): TelemetryConfig {
   return {
-    plugin: release.plugin ?? featureFile.plugin,
+    plugin: featureFile.plugin,
     endpoint: release.endpoint,
     key: release.key,
     pluginVersion: pack.version,
@@ -55,9 +49,6 @@ export function usageConfig(release: ReleaseTelemetry): TelemetryConfig {
     // The same file is the collector's allow-list entry.
     features: featureFile.features,
     beta: release.beta,
-    // The same whatever the build reports as, so the beta and the release share one choice and one ID
-    // on a machine.
-    storeAs: featureFile.plugin,
     openDaySends: OPEN_DAY_SENDS,
   };
 }

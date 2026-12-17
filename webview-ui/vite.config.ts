@@ -11,14 +11,12 @@ export default defineConfig(() => {
     // resolve against the filesystem root.
     base: "./",
     // The bridge size probe is built into every build but the release one.
-    // `:help` names the build, so a tester can report it: one file name serves every beta build
-    // (CC3-D32). `pnpm package:beta` sets CC3_PACKAGE=beta.
+    // `:help` names the build, so a report can give the version.
     define: {
       __CC3_PROBE__: JSON.stringify(process.env.MODE !== "release"),
       __CC3_VERSION__: JSON.stringify(
         JSON.parse(fs.readFileSync(path.resolve(__dirname, "../package.json"), "utf8")).version,
       ),
-      __CC3_BETA__: JSON.stringify(process.env.CC3_PACKAGE === "beta"),
     },
     build: {
       rollupOptions: {

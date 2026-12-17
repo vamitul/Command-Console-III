@@ -43,7 +43,7 @@ vi.mock("./console/state-store", () => ({ readStoredSettings: () => h.settings }
 
 import { activeWorkspace, dockedIn, restoreDock, workspacesFolder } from "./dock";
 
-const ID = "command-console-iii.dev-beta";
+const ID = "command-console-iii.dev";
 const FOLDER = "C:\\Users\\u\\AppData\\Roaming\\Adobe\\InDesign\\Version 21.0\\en_US\\Workspaces";
 
 /** A dock as InDesign writes it: the leaf's attributes are escaped inside `app-data`. */
@@ -176,8 +176,8 @@ describe("restoreDock", () => {
     expect(h.applyWorkspace).not.toHaveBeenCalled();
   });
 
-  it("matches the installed plugin's own id: a dev copy does not take the beta's dock (negative)", () => {
-    h.files["plugin:/manifest.json"] = JSON.stringify({ id: "command-console-iii.dev" });
+  it("matches the installed plugin's own id: another plugin does not take its dock (negative)", () => {
+    h.files["plugin:/manifest.json"] = JSON.stringify({ id: "another.plugin" });
     expect(restoreDock()).toBe("not docked");
     expect(h.applyWorkspace).not.toHaveBeenCalled();
   });

@@ -15,13 +15,13 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-describe("telemetryFolder: <userData>/Krommatine/telemetry", () => {
+describe("telemetryFolder: <userData>/command-console-iii/telemetry", () => {
   it("Windows and macOS", () => {
-    expect(telemetryFolder("C:\\Users\\vlad\\", "win32")).toBe(
-      "C:\\Users\\vlad\\AppData\\Roaming\\Krommatine\\telemetry",
+    expect(telemetryFolder("C:\\Users\\me\\", "win32")).toBe(
+      "C:\\Users\\me\\AppData\\Roaming\\command-console-iii\\telemetry",
     );
-    expect(telemetryFolder("/Users/vlad", "darwin")).toBe(
-      "/Users/vlad/Library/Application Support/Krommatine/telemetry",
+    expect(telemetryFolder("/Users/me", "darwin")).toBe(
+      "/Users/me/Library/Application Support/command-console-iii/telemetry",
     );
   });
 

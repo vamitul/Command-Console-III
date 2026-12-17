@@ -14,7 +14,7 @@ const TREE: Envelope = {
   dataType: "OBJECT",
   response: { name: S("doc"), inner: { dataType: "OBJECT", response: { deep: N(7) } } },
 };
-const FILE: Envelope = { dataType: "FILE", response: "C:\\Users\\vlad\\a b.txt" };
+const FILE: Envelope = { dataType: "FILE", response: "C:\\Users\\me\\a b.txt" };
 
 let written: string[];
 let writeText: ReturnType<typeof vi.fn>;
@@ -147,10 +147,10 @@ describe("the copy menu: what it copies", () => {
     }
     await waitFor(() => expect(written).toHaveLength(4));
     expect(written).toEqual([
-      '"C:\\\\Users\\\\vlad\\\\a b.txt"',
-      "C:\\Users\\vlad\\a b.txt",
-      '"C:\\\\Users\\\\vlad\\\\a b.txt"',
-      "/C/Users/vlad/a b.txt",
+      '"C:\\\\Users\\\\me\\\\a b.txt"',
+      "C:\\Users\\me\\a b.txt",
+      '"C:\\\\Users\\\\me\\\\a b.txt"',
+      "/C/Users/me/a b.txt",
     ]);
   });
 

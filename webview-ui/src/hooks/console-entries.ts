@@ -15,9 +15,8 @@ export function isSystemEntry(e: { requestId: string; kind?: string }): boolean 
   return e.kind === "notice" || e.kind === "system" || e.requestId.startsWith("sys-");
 }
 
-/** Names the beta, because every beta build has the same file name. */
-export function buildLabel(version: string, beta: boolean): string {
-  return `Command Console III ${version}${beta ? " (Beta)" : ""}`;
+export function buildLabel(version: string): string {
+  return `Command Console III ${version}`;
 }
 
 const HELP_LINES = [

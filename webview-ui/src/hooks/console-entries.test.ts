@@ -1,29 +1,22 @@
 import { describe, expect, it } from "vite-plus/test";
 import { buildLabel, helpText, isSystemEntry, systemEntry } from "./console-entries";
 
-// `:help` names the build: one file name serves every beta build, so a tester reads the version
-// here for the report form.
+// `:help` names the build, so a report can give the version.
 describe("the build in :help", () => {
-  it("names the plugin and its version, and marks the beta package", () => {
-    expect(buildLabel("1.2.3", true)).toBe("Command Console III 1.2.3 (Beta)");
-  });
-
-  it("negative: a build that is not the beta package carries no beta mark", () => {
-    expect(buildLabel("1.2.3", false)).toBe("Command Console III 1.2.3");
-    expect(buildLabel("1.2.3", false)).not.toContain("Beta");
+  it("names the plugin and its version", () => {
+    expect(buildLabel("1.2.3")).toBe("Command Console III 1.2.3");
   });
 
   it("is :help's first line, followed by the metacommands and keys", () => {
-    const lines = helpText("Command Console III 1.2.3 (Beta)").split("\n");
-    expect(lines[0]).toBe("Command Console III 1.2.3 (Beta)");
+    const lines = helpText("Command Console III 1.2.3").split("\n");
+    expect(lines[0]).toBe("Command Console III 1.2.3");
     expect(lines[1]).toBe("");
     expect(lines[2]).toBe("Metacommands:");
     expect(lines).toContain("  :history clear  clear the input history");
   });
 
-  it("the build define is package.json's version, and tests run as no beta", () => {
+  it("the build define is package.json's version", () => {
     expect(__CC3_VERSION__).toMatch(/^\d+\.\d+\.\d+/);
-    expect(__CC3_BETA__).toBe(false);
   });
 });
 
